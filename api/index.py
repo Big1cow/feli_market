@@ -3,6 +3,10 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to M/T FELI Market! Please access via /public/index.html or root if rewrites work."}
+
 # 初始数据
 sailors_db = {
     "C001": {"name": "Captain Xi", "balance": 5000.0, "role": "Master"},
