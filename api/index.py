@@ -3,10 +3,6 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
-@app.get("/")
-def read_root():
-    return {"message": "Welcome to M/T FELI Market! Please access via /public/index.html or root if rewrites work."}
-
 # 初始数据
 sailors_db = {
     "C001": {"name": "Captain Xi", "balance": 5000.0, "role": "Master"},
@@ -29,7 +25,6 @@ def get_info():
 def get_user(user_id: str):
     return sailors_db.get(user_id, {"error": "Not Found"})
 
-# --- 补全这两个缺失的接口 ---
 @app.get("/api/products")
 def get_products():
     return products_db
