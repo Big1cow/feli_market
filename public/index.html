@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M/T FELI 超市</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f0f2f5; margin: 0; padding: 15px; }
+        .header { background: #1a2a6c; color: white; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 20px; }
+        .balance-card { background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .item { background: white; padding: 15px; border-radius: 10px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .item h3 { margin: 10px 0 5px; font-size: 16px; }
+        .price { color: #ff4d4f; font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+        button { background: #1890ff; color: white; border: none; padding: 8px 20px; border-radius: 5px; width: 100%; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 style="margin:0">M/T FELI 锚地超市</h1>
+        <p style="opacity:0.8">马来西亚锚地补给系统</p>
+    </div>
+
+    <div class="balance-card">
+        <div style="font-size:14px; color:#888">当前 FELI 余额</div>
+        <div id="user-balance" style="font-size:28px; font-weight:bold; color:#1a2a6c">加载中...</div>
+    </div>
+
+    <div class="grid" id="product-list"></div>
+
+    <script>
+        const USER_ID = "C001"; // 默认船长账号
+
+        // 获取用户数据
+        fetch('/api/user/' + USER_ID).then(res => res.json()).then(data => {
+            document.getElementById('user-balance').innerText = data.balance + ' FELI';
+        });
+
+        // 获取商品数据
+        fetch('/api/products').then(res => res.json()).then(data => {
+            let html = '';
+            data.forEach(item => {
+                html += `
+                    <div class="item">
+                        <div style="font-size:30px">📦</div>
+                        <h3>${item.name}</h3>
+                        <div class="price">${item.price}</div>
+                        <button onclick="buy('${item.name}', ${item.price})">下单</button>
+                    </div>
+                `;
+            });
+            document.getElementById('product-list').innerHTML = html;
+        });
+
+        function buy(name, price) {
+            if(confirm(`确认花费 ${price} FELI 购买 ${name} 吗？`)) {
+                // 这里调用支付接口
+                fetch(`/api/pay?user_id=${USER_ID}&amount=${price}`, {method: 'POST'})
+                .then(res => res.json())
+                .then(data => {
+                    if(data.status === 'success') {
+                        alert('购买成功！剩余额度：' + data.new_balance);
+                        location.reload();
+                    } else {
+                        alert('支付失败：' + (data.message || '额度不足'));
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
