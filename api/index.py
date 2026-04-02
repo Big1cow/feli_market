@@ -1,4 +1,4 @@
-﻿from fastapi import FastAPI
+from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
@@ -6,16 +6,31 @@ app = FastAPI()
 
 # 模拟数据库
 sailors_db = {
-    "C001": {"name": "Captain Xi", "balance": 5000.0, "role": "Master"},
+    "C001": {"name": "Captain ", "balance": 5000.0, "role": "Master"},
     "S001": {"name": "Zhang San", "balance": 5000.0, "role": "AB"},
 }
 
-products_db = [
-    {"id": 101, "name": "Coca-Cola 1.5L", "price": 4.0},
-    {"id": 102, "name": "Indomie (5pkts)", "price": 5.5},
-    {"id": 103, "name": "Milo Powder 1kg", "price": 19.0},
-    {"id": 104, "name": "Red Bull", "price": 3.5},
-]
+import json
+import os
+
+# 动态读取生成的真货单
+def load_real_products():
+    # Vercel 的路径处理更推荐直接引用项目根目录下的文件
+    # 尝试在 api 目录下找，或者在外层找
+    potential_paths = [
+        os.path.join(os.getcwd(), "products.json"), # 根目录
+        os.path.join(os.path.dirname(__file__), "..", "products.json") # 上级目录
+    ]
+    
+    for path in potential_paths:
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+    
+    # 如果都没找到，返回这个，方便你调试
+    return [{"name": "未找到 products.json，请运行爬虫并推送", "price": 0}]
+
+products_db = load_real_products()
 
 # 直接在根目录返回 HTML 页面
 @app.get("/", response_class=HTMLResponse)
@@ -34,10 +49,10 @@ def read_root():
         </style>
     </head>
     <body>
-        <h1>🚢 M/T FELI 锚地超市</h1>
+        <h1>🚢 FELI 超市</h1>
         <div class="card">
             <h2>当前余额: <span id="balance">5000</span> FELI</h2>
-            <p>欢迎回来，Captain Xi</p>
+            <p>欢迎光临</p>
         </div>
         <div id="products"></div>
         <script>
