@@ -4,1049 +4,1199 @@
         "name_en": "LOTUSS ROTI PARATHA ONION 5SX75G",
         "name_zh": "莲花罗蒂帕拉塔洋葱 5SX75G",
         "price": 4.69,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/713/9555216583713/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/713/9555216583713/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7001,
         "name_en": "LOTUSS WAFFLE FRIES 700G",
         "name_zh": "LOTUSS WAFFLE FRIES 700G",
         "price": 9.29,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/waffle_fries1689316793.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/waffle_fries1689316793.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7002,
         "name_en": "LOTUSS ROTI PARATHA PLAIN 5SX75G",
         "name_zh": "莲花罗蒂帕拉塔原味 5SX75G",
         "price": 4.69,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/706/9555216583706/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/706/9555216583706/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7003,
         "name_en": "FARMS BEST SMOKE FRANK 340G",
         "name_zh": "农场最佳烟熏弗兰克 340G",
         "price": 3.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/6/5/65721697612802.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/6/5/65721697612802.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7004,
         "name_en": "LOTUSS SEASONED FRIES 750G",
         "name_zh": "莲花调味薯条750G",
         "price": 9.29,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_seasoned_fries_750gm_2023w111678929574.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_seasoned_fries_750gm_2023w111678929574.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7005,
         "name_en": "LOTUSS CHICKEN SAMOSA 300G",
         "name_zh": "莲花鸡三角饺300G",
         "price": 6.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/915/9555216585915/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/915/9555216585915/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7006,
         "name_en": "TROPICANA TWISTER ORANGE 2X1.5L",
         "name_zh": "纯果乐扭扭橙 2X1.5L",
         "price": 9.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/t/w/twister_orange_1.5l1734596593.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/t/w/twister_orange_1.5l1734596593.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7007,
         "name_en": "AYAMAS CHICKEN FRANKFURTER 340G",
         "name_zh": "AYAMAS 法兰克福鸡肉 340G",
         "price": 6.15,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/a/y/ayamas_chicken_frankfurter_340g1722506676.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/a/y/ayamas_chicken_frankfurter_340g1722506676.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7008,
         "name_en": "LOTUSS CHICKEN SPRING ROLL 300G",
         "name_zh": "莲花鸡肉春卷300G",
         "price": 6.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/922/9555216585922/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/922/9555216585922/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7009,
         "name_en": "LOTUSS WAFFLE CONE 8SX12G",
         "name_zh": "莲花华夫饼筒 8SX12G",
         "price": 3.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/waffle_cream1774582032.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/waffle_cream1774582032.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "休闲零食"
     },
     {
         "id": 7010,
         "name_en": "LOTUSS MINI ICE CREAM CONE 20SX4G",
         "name_zh": "莲花迷你蛋卷冰淇淋 20SX4G",
         "price": 3.29,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/i/c/ice_cream1774581912.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/i/c/ice_cream1774581912.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7011,
         "name_en": "CP KIMCHI FRIED RICE 230G",
         "name_zh": "正大泡菜炒饭230G",
         "price": 6.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/75046059.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/75046059.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7012,
         "name_en": "FARM FRESH STRAWBERRY MILK 700ML",
         "name_zh": "农场新鲜草莓牛奶 700ML",
         "price": 9.7,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/075040190_farmfresh_sberry_milk_700ml1671673110.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/075040190_farmfresh_sberry_milk_700ml1671673110.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7013,
         "name_en": "RAMLY CHICKEN BURGER 420G",
         "name_zh": "拉姆利鸡肉汉堡 420G",
         "price": 8.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/h/chicken_4201681804871.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/h/chicken_4201681804871.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7014,
         "name_en": "MEGA FOOD UNSALTED BUTTER 250G",
         "name_zh": "MEGA FOOD无盐黄油250G",
         "price": 12.5,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/075062852_mega_food_unsalted_butter_250g1671673786.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/075062852_mega_food_unsalted_butter_250g1671673786.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7015,
         "name_en": "MEGA FOOD SALTED BUTTER 250G",
         "name_zh": "MEGA 食品咸黄油 250G",
         "price": 12.5,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/075062879_mega_food_salted_butter_250g1671673996.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/075062879_mega_food_salted_butter_250g1671673996.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7016,
         "name_en": "SIGMA FRENCH FRIES SHOESTRING 800G",
         "name_zh": "SIGMA 薯条 800G",
         "price": 8.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/750487281721360634.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/750487281721360634.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7017,
         "name_en": "EB STEAMBOAT 5 IN 1 500GM",
         "name_zh": "EB 蒸汽船 5 合 1 500GM",
         "price": 12.2,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/b/eb_steamboat_5_in_1_500gm1692067415.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/b/eb_steamboat_5_in_1_500gm1692067415.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7018,
         "name_en": "CP CHICKEN ROLL 550G",
         "name_zh": "正大鸡卷550G",
         "price": 17.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/p/cp_classicsnack_chickroll_550g1667457252.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/p/cp_classicsnack_chickroll_550g1667457252.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7019,
         "name_en": "TYSON CHICKEN KARAAGE 500G",
         "name_zh": "TYSON CHICKEN KARAAGE 500G",
         "price": 20.55,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/t/y/tyson_karage1679969741.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/t/y/tyson_karage1679969741.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7020,
         "name_en": "NESTLE KITKAT MINI STICK 6X45ML",
         "name_zh": "雀巢奇巧迷你棒 6X45ML",
         "price": 13.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/74938509.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/74938509.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7021,
         "name_en": "TYSON CRISPY CHICKEN STRIPS 500G",
         "name_zh": "泰森脆皮鸡条500G",
         "price": 20.58,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007363_tyson_crispy_chicken_strips_500g1741679963.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007363_tyson_crispy_chicken_strips_500g1741679963.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7022,
         "name_en": "RAMLY CHICKEN BURGER 300G",
         "name_zh": "拉姆利鸡肉汉堡 300G",
         "price": 6.85,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/h/chicken_3001681805119.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/h/chicken_3001681805119.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7023,
         "name_en": "LACTEL FAT FREE STRAWBERRY YOGURT 470G",
         "name_zh": "LACTEL FAT FREE STRAWBERRY YOGURT 470G",
         "price": 8.65,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/23946/75044544.JPG/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/23946/75044544.JPG/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7024,
         "name_en": "DR. OETKER RISTORANTE PIZZA CHICKEN HAWAII 355G",
         "name_zh": "博士。欧特克餐厅夏威夷鸡肉披萨 355G",
         "price": 17.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/h/a/hawaii1688541433.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/h/a/hawaii1688541433.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7025,
         "name_en": "WALLS MAGNUM BELGIAN CHOCOLATE LUXE ICE CREAM STICK 80ML",
         "name_zh": "WALLS MAGNUM 比利时巧克力豪华冰淇淋棒 80 毫升",
         "price": 5.45,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/walls_magnum_belgian_choc_luxe_80ml1692934285.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/walls_magnum_belgian_choc_luxe_80ml1692934285.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7026,
         "name_en": "LACTEL FAT FREE MIXED BERRIES YOGURT 470G",
         "name_zh": "LACTEL FAT FREE MIXED BERRIES YOGURT 470G",
         "price": 8.65,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/23946/75044552.JPG/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/23946/75044552.JPG/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7027,
         "name_en": "CB LUCKY COMBO 5 IN 1 500G",
         "name_zh": "CB 幸运组合 5 合 1 500G",
         "price": 26.0,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/75050870.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/75050870.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7028,
         "name_en": "DR. OETKER RISTORANTE CHICKEN DIAVOLA PIZZA 350G",
         "name_zh": "博士。欧特克餐厅迪亚沃拉鸡肉披萨 350G",
         "price": 17.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/d/i/divola1688541971.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/d/i/divola1688541971.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7029,
         "name_en": "AUSSIE FRESH AUSTRALIA MILK 1L",
         "name_zh": "澳洲鲜奶 1L",
         "price": 7.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/a/u/aussie_fresh_australia_milk_1l1726039364.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/a/u/aussie_fresh_australia_milk_1l1726039364.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7030,
         "name_en": "LOTUSS SPICY WEDGES 750G",
         "name_zh": "莲蓉辣角750G",
         "price": 8.19,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/m/i/microsoftteams-image_96_1689317209.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/m/i/microsoftteams-image_96_1689317209.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7031,
         "name_en": "DR. OETKER RISTORANTE CHICKEN PEPPERONI PIZZA 320G",
         "name_zh": "博士。欧特克餐厅鸡肉意大利辣香肠披萨 320G",
         "price": 17.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/p/e/peperoni_pizza1688541814.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/p/e/peperoni_pizza1688541814.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7032,
         "name_en": "RAMLY BEEF BURGER 420G",
         "name_zh": "拉姆利牛肉汉堡420G",
         "price": 8.69,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/b/e/beef_4201681804258.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/b/e/beef_4201681804258.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7033,
         "name_en": "TYSON GRILLED TENDER CHICKEN 500G",
         "name_zh": "泰森烤嫩鸡500G",
         "price": 20.58,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75006944_tyson_grilled_tender_chicken_500g1741678018.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75006944_tyson_grilled_tender_chicken_500g1741678018.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7034,
         "name_en": "WALLS CORNETTO CLASSIC VANILLA ICE CREAM 110ML",
         "name_zh": "WALLS CORNETTO 经典香草冰淇淋 110ML",
         "price": 3.2,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/walls_cornetto_cls_vanilla_110ml1692934039.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/walls_cornetto_cls_vanilla_110ml1692934039.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7035,
         "name_en": "SUNNYSIDE FARMS MINT CHOC CHIP 1.42L",
         "name_zh": "SUNNYSIDE FARMS 薄荷巧克力片 1.42L",
         "price": 31.9,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_29_july_1551659519176.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_29_july_1551659519176.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "休闲零食"
     },
     {
         "id": 7036,
         "name_en": "SUNNYSIDE FARMS FRENCH VANILLA 1.42L",
         "name_zh": "SUNNYSIDE FARMS 法国香草 1.42L",
         "price": 31.9,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_29_july_1571659519537.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_29_july_1571659519537.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7037,
         "name_en": "WALLS CORNETTO CLASSIC CHOCOLATE ICE CREAM 110ML",
         "name_zh": "WALLS CORNETTO 经典巧克力冰淇淋 110ML",
         "price": 3.2,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/walls_cornetto_cls_chocolate_exp_110ml1692933924.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/w/a/walls_cornetto_cls_chocolate_exp_110ml1692933924.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7038,
         "name_en": "NESTLE MILO ICE CREAM STICK MULTIPACK 6X60ML",
         "name_zh": "雀巢 MILO 冰淇淋棒多件装 6X60ML",
         "price": 14.75,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/2/723417931657124868.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/2/723417931657124868.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7039,
         "name_en": "LACTEL TEMPTATION NATURAL YOGURT 500G",
         "name_zh": "LACTEL诱惑天然酸奶500G",
         "price": 7.4,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/a/lactel_temptation_natural_yogurt_500g1722587329.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/a/lactel_temptation_natural_yogurt_500g1722587329.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7040,
         "name_en": "BETAGEN CULTURED MILK STRAWBERRY 700ML",
         "name_zh": "BETAGEN 草莓培养奶 700ML",
         "price": 7.75,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_aug_51661317305.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_aug_51661317305.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7041,
         "name_en": "BETAGEN CULTURED MILK LOW FAT 700ML",
         "name_zh": "BETAGEN 低脂培养奶 700ML",
         "price": 7.75,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_aug_31661317262.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_aug_31661317262.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7042,
         "name_en": "SUNNYSIDE FARMS DEATH BY CHOCOLATE ICE CREAM 1.42L",
         "name_zh": "SUNNYSIDE FARMS 死亡巧克力冰淇淋 1.42L",
         "price": 31.9,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/4430026.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/4430026.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7043,
         "name_en": "LACTEL TEMPTATION PASSION FRUIT YOGURT 500G",
         "name_zh": "LACTEL诱惑百香果酸奶500G",
         "price": 7.4,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/a/lactel_temptation_passion_fruit_yogurt_500g1722588204.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/a/lactel_temptation_passion_fruit_yogurt_500g1722588204.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7044,
         "name_en": "KAWAN ROTI CHANAI 5PCSX80G",
         "name_zh": "查奈面包朋友5PCSX80G",
         "price": 7.2,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/74917749_11696487205.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/74917749_11696487205.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7045,
         "name_en": "100PLUS HYDRATION BAR 4X75ML",
         "name_zh": "100PLUS 保湿棒 4X75ML",
         "price": 9.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/z/ezgif.com-webp-to-jpg_18_1689835320.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/z/ezgif.com-webp-to-jpg_18_1689835320.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7046,
         "name_en": "KAWAN PUFF PASTRY SQUARE 4IN 10S",
         "name_zh": "KAWAN 方形酥饼 4 寸 10 片",
         "price": 6.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_951655356680.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_951655356680.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7047,
         "name_en": "TYSON BBQ ROASTED CHICKEN DRUMSTICK 600G",
         "name_zh": "泰森烧烤烤鸡腿 600G",
         "price": 20.58,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007347_tyson_bbq_chicken_drumstick_500g1741680453.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007347_tyson_bbq_chicken_drumstick_500g1741680453.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7048,
         "name_en": "TYSON BUFFALO CHICKEN WING STICK 500G",
         "name_zh": "泰森水牛鸡翅棒 500G",
         "price": 20.55,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007010_tyson_buffalo_chicken_wing_stick_500g1741678581.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007010_tyson_buffalo_chicken_wing_stick_500g1741678581.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7049,
         "name_en": "SIGMA FRENCH CRINKLE CUT 800G",
         "name_zh": "SIGMA 法式皱纹切割 800G",
         "price": 8.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/f/r/french_fried_sigma_800g1679970414.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/f/r/french_fried_sigma_800g1679970414.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7050,
         "name_en": "CP CHILI FRIED RICE 250G",
         "name_zh": "正大辣椒炒饭250G",
         "price": 6.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/75046091.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/new/23946/75046091.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7051,
         "name_en": "CB KOREAN STYLE FISH CAKE 320G",
         "name_zh": "CB 韩式鱼饼 320G",
         "price": 19.0,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/750508621694653961.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/750508621694653961.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7052,
         "name_en": "RAMLY BEEF BURGER 300G",
         "name_zh": "拉姆利牛肉汉堡300G",
         "price": 8.3,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/3/0/300_beef1681804523.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/3/0/300_beef1681804523.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7053,
         "name_en": "CB FISH NOODLE 220G",
         "name_zh": "CB鱼面220G",
         "price": 12.15,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/b/cb_fish_noodle_220g1687792720.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/b/cb_fish_noodle_220g1687792720.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7054,
         "name_en": "TYSON CHICKEN NUGGETS 500G",
         "name_zh": "泰森鸡块500G",
         "price": 16.5,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007398_tyson_chicken_nuggets_500g1741680822.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007398_tyson_chicken_nuggets_500g1741680822.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7055,
         "name_en": "EB FISH SANDWICH 500GM",
         "name_zh": "EB 鱼三明治 500GM",
         "price": 15.29,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/b/eb_fish_sandwich_500gm1692067054.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/b/eb_fish_sandwich_500gm1692067054.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7056,
         "name_en": "EB MY DAUN PRAWN PASTE 130GM",
         "name_zh": "EB MY DAUN 虾酱 130GM",
         "price": 15.29,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/b/eb_my_daun_prawn_paste_130gm1692067780.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/b/eb_my_daun_prawn_paste_130gm1692067780.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "生活用品"
     },
     {
         "id": 7057,
         "name_en": "TYSON CLASSIC FRIED CHICKEN 500G",
         "name_zh": "泰森经典炸鸡500G",
         "price": 20.58,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007355_tyson_classic_fried_chicken_500g1741679479.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/75007355_tyson_classic_fried_chicken_500g1741679479.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7058,
         "name_en": "EB FISH N YUBA 300GM",
         "name_zh": "EB 鱼 N 腐竹 300GM",
         "price": 8.5,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/b/eb_fish_n_yuba_300gm1692068237.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/b/eb_fish_n_yuba_300gm1692068237.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7059,
         "name_en": "BETAGEN CULTURED MILK LIGHT 700ML",
         "name_zh": "BETAGEN 淡味培养奶 700ML",
         "price": 7.75,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_9_sept_11662950000.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_9_sept_11662950000.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7060,
         "name_en": "BETAGEN CULTURED MILK ORANGE 700ML",
         "name_zh": "BETAGEN 培养奶橙 700ML",
         "price": 7.75,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_aug_11661317217.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_aug_11661317217.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7061,
         "name_en": "SUNNYSIDE FARMS PEANUT BUTTER CUP 1.42L",
         "name_zh": "SUNNYSIDE FARMS 花生酱杯 1.42L",
         "price": 31.9,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_29_july_1591659519626.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_29_july_1591659519626.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7062,
         "name_en": "LACTEL TEMPTATION STRAWBERRY YOGURT 500G",
         "name_zh": "LACTEL诱惑草莓酸奶500G",
         "price": 7.4,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/a/lactel_temptation_strawberry_yogurt_500g1722587555.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/a/lactel_temptation_strawberry_yogurt_500g1722587555.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7063,
         "name_en": "NESTLE MUSANG KING ICE CREAM STICK 75ML",
         "name_zh": "雀巢猫山王冰淇淋棒 75ML",
         "price": 5.85,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_531655352970.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_531655352970.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7064,
         "name_en": "EVERBEST VEGETARIAN DRUMSTICK S 280GM",
         "name_zh": "永佳素食鸡腿 S 280GM",
         "price": 12.29,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_891655355512.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_891655355512.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7065,
         "name_en": "FARMERS UNION KIDS HONEY GREEK STYLE YOGURT 90GM",
         "name_zh": "FARMERS UNION 儿童蜂蜜希腊酸奶 90GM",
         "price": 3.39,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/540/9300658408540/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/540/9300658408540/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7066,
         "name_en": "FARM FRESH MANGO YOGURT 120GM",
         "name_zh": "农场新鲜芒果酸奶 120GM",
         "price": 3.05,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/915/9555487800915/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/915/9555487800915/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7067,
         "name_en": "FARM FRESH SOY MILK UNSWEETENED 1L",
         "name_zh": "农场新鲜无糖豆浆 1L",
         "price": 7.3,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/472/9555487800472/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/472/9555487800472/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7068,
         "name_en": "CP DAILY SAUSAGE BREAKFAST 300G",
         "name_zh": "CP每日香肠早餐300G",
         "price": 4.79,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/215/9557753120215/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/215/9557753120215/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7069,
         "name_en": "CP MARINATED CHICKEN BBQ 440G",
         "name_zh": "CP 烧烤鸡 440G",
         "price": 10.89,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_29_july_1221659514556.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_29_july_1221659514556.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7070,
         "name_en": "LA CREMERIA SUMMER BERRIES YOGURT 750ML",
         "name_zh": "LA CREMERIA 夏季浆果酸奶 750ML",
         "price": 13.75,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/129/9556001268129/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/129/9556001268129/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7071,
         "name_en": "MARINA TEMPURA CHICKEN NUGGET 750G",
         "name_zh": "玛丽娜天妇罗鸡块 750G",
         "price": 14.6,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/076/9556755061076/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/076/9556755061076/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7072,
         "name_en": "LACTEL STRAWBERRY KIDS YOGURT 100G",
         "name_zh": "LACTEL 草莓儿童酸奶 100G",
         "price": 2.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/827/9555995800827/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/827/9555995800827/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7073,
         "name_en": "LOTUSS ORIGINAL TEMPURA NUGGET 800G",
         "name_zh": "莲花原味天妇罗块800G",
         "price": 14.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_27_apr_11651755147.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_27_apr_11651755147.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7074,
         "name_en": "KINGS SUNDAELICIOUS YAM ICE CREAM 800ML",
         "name_zh": "KINGS 圣天山药冰淇淋 800ML",
         "price": 7.69,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/046/9556757804046/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/046/9556757804046/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7075,
         "name_en": "EVERYDAY FILLED MILK POWDER 800G",
         "name_zh": "日常夹心奶粉800G",
         "price": 27.3,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/v/everyday_filled_milk_powder_800g1692779113.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/e/v/everyday_filled_milk_powder_800g1692779113.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7076,
         "name_en": "LOTUSS GRAPE CORDIAL 2L",
         "name_zh": "莲花葡萄甜酒 2L",
         "price": 8.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotuss_grape_cordial_2l1729246192.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotuss_grape_cordial_2l1729246192.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7077,
         "name_en": "COCA-COLA 1.5L",
         "name_zh": "可口可乐1.5L",
         "price": 2.59,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/415/9555589200415/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/415/9555589200415/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7078,
         "name_en": "LOTUSS TEH TARIK KURANG MANIS 15SX26G",
         "name_zh": "莲花少甜定向茶 15SX26G",
         "price": 10.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotuss_teh_tarik_kurang_manis_15sx30g1729497425.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotuss_teh_tarik_kurang_manis_15sx30g1729497425.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7079,
         "name_en": "SPRITE 1.5L",
         "name_zh": "雪碧1.5L",
         "price": 2.59,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/699/9555589200699/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/699/9555589200699/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7080,
         "name_en": "COKE ZERO 1.5L",
         "name_zh": "零可乐1.5L",
         "price": 2.59,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/s/p/spain_1.5l_071673431_403871807_coke_zero_1.5l1775094687.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/s/p/spain_1.5l_071673431_403871807_coke_zero_1.5l1775094687.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7081,
         "name_en": "NESCAFE CLASSIC REFILL PACK 300G",
         "name_zh": "NESCAFE CLASSIC REFILL PACK 300G",
         "price": 28.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/1/2/12838201761267392.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/1/2/12838201761267392.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7082,
         "name_en": "DUTCH LADY FULL CREAM UHT MILK 1L",
         "name_zh": "荷兰女士全脂超高温牛奶 1L",
         "price": 5.69,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/6/7/679062_11716969141.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/6/7/679062_11716969141.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7083,
         "name_en": "NESCAFE CLASSIC REFILL PACK 300G FOC 30G",
         "name_zh": "雀巢经典补充装 300G FOC 30G",
         "price": 28.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/3/737732981761263340.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/3/737732981761263340.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7084,
         "name_en": "ANLENE GOLD 5X 950G",
         "name_zh": "安怡金装 5X 950G",
         "price": 32.9,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/a/n/anlene_gold_5x_950g_fop_4004493691757303216.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/a/n/anlene_gold_5x_950g_fop_4004493691757303216.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7085,
         "name_en": "LOTUSS WHITE COFFEE ORIGINAL 14SX35G",
         "name_zh": "莲花原味白咖啡 14SX35G",
         "price": 10.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/746972931770789743.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/746972931770789743.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7086,
         "name_en": "A&W SARSAPARILLA BOTTLE DRINK 1.5L",
         "name_zh": "A&W SARSAPARILLA 瓶装饮料 1.5L",
         "price": 2.59,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/309/9555589200309/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/309/9555589200309/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7087,
         "name_en": "MILO ACT-GO UHT 200MLX6",
         "name_zh": "MILO ACT-GO 超高温灭菌 200MLX6",
         "price": 8.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/9405/74598198.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/9405/74598198.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7088,
         "name_en": "LOTUSS TEH TARIK REGULAR 15SX35G",
         "name_zh": "莲花拉茶常规 15SX35G",
         "price": 10.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_original_teh_tarik_15_sticks_x_35g1725420892.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_original_teh_tarik_15_sticks_x_35g1725420892.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7089,
         "name_en": "LOTUSS WHITE COFFEE HAZELNUT 14SX35G",
         "name_zh": "莲花白咖啡榛子 14SX35G",
         "price": 10.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/746973071770789517.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/746973071770789517.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7090,
         "name_en": "NESCAFE CLASSIC REFILL PACK 200G FOC 20G",
         "name_zh": "雀巢经典补充装 200G FOC 20G",
         "price": 19.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/3/737732631761211417.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/3/737732631761211417.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7091,
         "name_en": "BOH 3 IN 1 INSTANT TEA MIX 30S",
         "name_zh": "BOH 三合一速溶茶 30S",
         "price": 13.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/b/o/boh_3_in_1_instant_tea_mix_30s1740537466.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/b/o/boh_3_in_1_instant_tea_mix_30s1740537466.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7092,
         "name_en": "BOH 3 IN 1 TEH TARIK HALIA K/MANIS 12X26G",
         "name_zh": "BOH 3 IN 1 TEH TARIK HALIA K/MANIS 12X26G",
         "price": 14.3,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/4/7/47480851738912181.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/4/7/47480851738912181.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7093,
         "name_en": "BOH GREEN TEA LATTE 27GX12S",
         "name_zh": "BOH 绿茶拿铁 27GX12S",
         "price": 14.3,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/2/726925291761804337.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/2/726925291761804337.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7094,
         "name_en": "BOH 3 IN 1 TEH TARIK ORI K/MANIS 12X27G",
         "name_zh": "它有 1 Taha Ari K/MANIS 12X27G",
         "price": 14.3,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/t/e/teatarikoriginal_lesssugar_withsachet_eng-21722416379.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/t/e/teatarikoriginal_lesssugar_withsachet_eng-21722416379.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7095,
         "name_en": "NESCAFE CLASSIC REFILL PACK 200G",
         "name_zh": "雀巢经典补充装 200G",
         "price": 19.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/1/2/12838041761206336.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/1/2/12838041761206336.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7096,
         "name_en": "COCA COLA ZERO 320MLX4",
         "name_zh": "零号可口可乐 320MLX4",
         "price": 6.6,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/072306068_404207442_coke_zero_320mlx4_fifa1775094303.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/072306068_404207442_coke_zero_320mlx4_fifa1775094303.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7097,
         "name_en": "COCA COLA RASA ASLI 320MLX4",
         "name_zh": "原味可口可乐320MLX4",
         "price": 6.6,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/072306017_404207407_coca_cola_rasa_asli_320mlx4_fifa1775093836.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/7/072306017_404207407_coca_cola_rasa_asli_320mlx4_fifa1775093836.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7098,
         "name_en": "KARTA COCONUT WATER ORIGINAL 1L",
         "name_zh": "KARTA 原味椰子水 1L",
         "price": 7.45,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/3/735941051771901078.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/3/735941051771901078.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7099,
         "name_en": "LOTUSS 3IN1 CHAM 12Sx38G",
         "name_zh": "莲花三合一 12Sx38G",
         "price": 10.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/751099061705559594.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/751099061705559594.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7100,
         "name_en": "LOTUSS DRINKING WATER 500ML",
         "name_zh": "莲花饮用水500ML",
         "price": 0.44,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/4/0/405642788_75083981_lotuss_drinking_water_500ml1762930002.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/4/0/405642788_75083981_lotuss_drinking_water_500ml1762930002.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7101,
         "name_en": "LOTUSS DRINKING WATER 500ML X 12",
         "name_zh": "莲花饮用水 500ML X 12",
         "price": 4.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/750842281759455262.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/5/750842281759455262.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7102,
         "name_en": "NESCAFE 3IN1 ORI 5X18G",
         "name_zh": "雀巢三合一头 5X18G",
         "price": 4.55,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_may_2551654035969.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_may_2551654035969.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7103,
         "name_en": "NESCAFE 3IN1 RICH 25X18G",
         "name_zh": "雀巢三合一浓郁 25X18G",
         "price": 11.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/749446731761205538.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/749446731761205538.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7104,
         "name_en": "NESCAFE 3IN1 MILD 25X18G",
         "name_zh": "雀巢三合一淡味25X18G",
         "price": 11.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/749454591761205972.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/749454591761205972.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7105,
         "name_en": "ATH AYATAKA GREEN TEA 500ML",
         "name_zh": "ATH AYATAKA 绿茶 500ML",
         "price": 2.7,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_7811655712641.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_7811655712641.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7106,
         "name_en": "SCHWEPPES GINGER ALE 320MLX4",
         "name_zh": "史威士姜汁汽水 320MLX4",
         "price": 8.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/s/c/schweppes1678172191.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/s/c/schweppes1678172191.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7107,
         "name_en": "RIBENA STRAWBERRY 850ML",
         "name_zh": "利宾纳草莓 850ML",
         "price": 11.79,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/747552501771481743.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/747552501771481743.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7108,
         "name_en": "DUTCH LADY UHT VANILLA ICE CREAM 180MLX4",
         "name_zh": "荷兰女士超高温灭菌香草冰淇淋 180MLX4",
         "price": 6.45,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/749147741761728463.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/749147741761728463.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7109,
         "name_en": "NESCAFE 3IN1 ORI 25X18G",
         "name_zh": "雀巢三合一 ORI 25X18G",
         "price": 11.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/749446651761205212.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/749446651761205212.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7110,
         "name_en": "ATH DA HONG PAO OOLONG TEA 500ML",
         "name_zh": "阿大红袍乌龙茶 500ML",
         "price": 2.7,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_may_551654165454.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_may_551654165454.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7111,
         "name_en": "DUTCH LADY UHT COOKIES CREAM 180MLX4",
         "name_zh": "荷兰女士超高温灭菌饼干奶油 180MLX4",
         "price": 6.45,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_7691655716101.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_7691655716101.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7112,
         "name_en": "FUZE TEA JASMINE GREEN TEA 500ML",
         "name_zh": "FUZE 茶茉莉绿茶 500ML",
         "price": 1.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_7791655712805.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_14_june_7791655712805.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7113,
         "name_en": "SANITARIUM SO GOOD UNSWEETENED OAT MILK 1L",
         "name_zh": "SANITARIUM SO GOOD 无糖燕麦奶 1L",
         "price": 12.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/748456161693386153.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/748456161693386153.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7114,
         "name_en": "FARM FRESH UHT CHOC MILK WT SOY 200MLX4",
         "name_zh": "农场新鲜超高温灭菌大豆巧克力牛奶 200MLX4",
         "price": 6.8,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/677/9555487801677/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/677/9555487801677/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7115,
         "name_en": "FARM FRESH UHT OAT MILK 1L",
         "name_zh": "农场新鲜超高温处理燕麦奶 1L",
         "price": 13.0,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_may_1681653453725.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_may_1681653453725.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7116,
         "name_en": "OYOSHI HONEY LEMON GREEN TEA 1L",
         "name_zh": "OYOSHI 蜂蜜柠檬绿茶 1L",
         "price": 3.65,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/954/9556570003954/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/954/9556570003954/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7117,
         "name_en": "OYOSHI ORIGINAL GREEN TEA 1L",
         "name_zh": "OYOSHI 原味绿茶 1L",
         "price": 3.65,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/930/9556570003930/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/930/9556570003930/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7118,
         "name_en": "MUNIRA APPLE DRINK 170ML",
         "name_zh": "MUNIRA 苹果饮料 170ML",
         "price": 1.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/116/9555388205116/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/116/9555388205116/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7119,
         "name_en": "POKKA NATSBEE HONEY LEMON 250MLX6",
         "name_zh": "POKKA NATSBEE 蜂蜜柠檬 250MLX6",
         "price": 9.7,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/564/8888196456564/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/564/8888196456564/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7120,
         "name_en": "NESCAFE GOLD CREAMY LATTE 12X31G",
         "name_zh": "雀巢黄金奶油拿铁 12X31G",
         "price": 15.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/742105211761206170.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/742105211761206170.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7121,
         "name_en": "NESCAFE CLASSIC DARK ROAST 200G",
         "name_zh": "雀巢经典深烤咖啡 200G",
         "price": 19.85,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/741801771761210910.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/741801771761210910.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7122,
         "name_en": "MINUTE MAID PUPLY ORANGE 1.5L",
         "name_zh": "美汁源果肉橙 1.5L",
         "price": 3.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/278/9555589210278/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/278/9555589210278/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "冷冻食品"
     },
     {
         "id": 7123,
         "name_en": "YEOS SOYA BEAN 1L",
         "name_zh": "YEOS 黄豆 1L",
         "price": 1.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/747957241697611412.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/4/747957241697611412.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7124,
         "name_en": "UFC VELVET OAT MILK BARISTA 1L",
         "name_zh": "UFC 天鹅绒燕麦奶咖啡师 1L",
         "price": 12.59,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/109/8850025062109/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/109/8850025062109/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7125,
         "name_en": "PEPSI COLA 320MLX4",
         "name_zh": "百事可乐 320MLX4",
         "price": 6.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/328/9556404121328/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/328/9556404121328/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7126,
         "name_en": "HOMESOY MULTIGRAIN 250MLX6",
         "name_zh": "HOMESOY 杂粮 250MLX6",
         "price": 9.9,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_may_1761653622088.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_18_may_1761653622088.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7127,
         "name_en": "MARIGOLD UHT PEAR MIXBERRIES JUICE 1L",
         "name_zh": "万寿菊超高温处理梨混合果汁 1L",
         "price": 6.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/376/9557305004376/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/376/9557305004376/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7128,
         "name_en": "EVIAN MINERAL WATER 1.5L",
         "name_zh": "依云矿泉水 1.5L",
         "price": 11.09,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/4/0/4054968741703037089.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/4/0/4054968741703037089.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7129,
         "name_en": "ANGLOMAC SKIM MILK POWDER 1KG",
         "name_zh": "ANGLOMAC 脱脂奶粉 1KG",
         "price": 29.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/040/9554100284040/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/040/9554100284040/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7130,
         "name_en": "POKKA OOLONG TEA 500ML",
         "name_zh": "百佳乌龙茶 500ML",
         "price": 3.0,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/712/8888196170712/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/712/8888196170712/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7131,
         "name_en": "DRINHO CORN SOYA MILK 250MLX6",
         "name_zh": "DRINHO 玉米豆奶 250MLX6",
         "price": 6.89,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/422/9556007800422/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/422/9556007800422/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7132,
         "name_en": "COFFEE MATE COFFEE CREAMER 450G",
         "name_zh": "咖啡伴侣咖啡奶精 450G",
         "price": 9.4,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/o/coffee_mate_450g_style_400012342_sku_123420_1761270936.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/o/coffee_mate_450g_style_400012342_sku_123420_1761270936.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7133,
         "name_en": "KAPAL API KOPI CAMPURAN HALUS 158G",
         "name_zh": "精品拼配咖啡火船158G",
         "price": 4.59,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/k/a/kapal_api_kopi_campuran_halus_158g_style_400301951_sku_3019519_1750045908.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/k/a/kapal_api_kopi_campuran_halus_158g_style_400301951_sku_3019519_1750045908.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7134,
         "name_en": "MARIGOLD FULL CREAM UHT MILK 1L",
         "name_zh": "万寿菊全脂超高温灭菌牛奶 1L",
         "price": 5.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/545/9557305000545/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/545/9557305000545/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7135,
         "name_en": "FN STRAWBERRY 1.5L",
         "name_zh": "草莓艺术1.醋",
         "price": 2.49,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/049/9556570312049/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/049/9556570312049/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7136,
         "name_en": "F&N CORDIAL RUT B 2L",
         "name_zh": "F&N 亲切 RUT B 2L",
         "price": 9.45,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/148/9556570408148/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/148/9556570408148/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7137,
         "name_en": "HORLICKS MALT POUCH 360G",
         "name_zh": "好立克袋装麦芽 360G",
         "price": 9.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/h/o/horlicks_malt_360g_pouch1692090545.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/h/o/horlicks_malt_360g_pouch1692090545.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7138,
         "name_en": "D/LADY UHT MILK COFFEE 200MLX6",
         "name_zh": "D/LADY 超高温牛奶咖啡 200MLX6",
         "price": 8.29,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/1/713989451761726489.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/1/713989451761726489.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7139,
         "name_en": "HANG TUAH KOPI 2 IN 1 16X13G (H)",
         "name_zh": "HANG TUAH KOPI 2 IN 1 16X13G (H)",
         "price": 9.69,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/507/9557817000507/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/507/9557817000507/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7140,
         "name_en": "DRINHO SUGARCANE 250MLX6",
         "name_zh": "DRINHO 甘蔗 250MLX6",
         "price": 3.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/347/9556007800347/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/347/9556007800347/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7141,
         "name_en": "VICO 3IN1 CALCIUM PLUS 12SX32G",
         "name_zh": "VICO 三合一钙片 12SX32G",
         "price": 13.99,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/0/004609433_vico_3in1_calcium_plus_15sx48g1698127495.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/0/0/004609433_vico_3in1_calcium_plus_15sx48g1698127495.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7142,
         "name_en": "LOR ESSENSO COFFEE 2IN1 16GX20S",
         "name_zh": "LOR ESSENSO 咖啡二合一 16GX20S",
         "price": 17.95,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lor_essenso_coffee_2in1_16gx20s_style_404104696_sku_72070250_1761288349.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lor_essenso_coffee_2in1_16gx20s_style_404104696_sku_72070250_1761288349.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7143,
         "name_en": "ANLENE ACTIFIT CHOCOLATE 3X 550G",
         "name_zh": "安琳 ACTIFIT 巧克力 3X 550G",
         "price": 19.8,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/a/n/anlene_actifit_3x_choc_550g_side_4004494041757303877.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/a/n/anlene_actifit_3x_choc_550g_side_4004494041757303877.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7144,
         "name_en": "NESTLE COFFEEMATE DOY 200G",
         "name_zh": "雀巢咖啡美特 DOY 200G",
         "price": 5.85,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_nestle_251651634866.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_nestle_251651634866.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7145,
         "name_en": "ALICAFE TA LEBIH PEKAT 36GX15S",
         "name_zh": "ALICAFE TA 更浓缩 36GX15S",
         "price": 17.5,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_10_mar_541650498069.png/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_10_mar_541650498069.png/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7146,
         "name_en": "GOODDAY UHT MILK STRAWBERRY 200MLX6",
         "name_zh": "Goodday 超高温处理草莓牛奶 200MLX6",
         "price": 10.1,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/s/t/straw2001709686510.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/s/t/straw2001709686510.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7147,
         "name_en": "GOODDAY UHT MILK CHOCOLATE 1L",
         "name_zh": "Goodday 超高温灭菌牛奶巧克力 1L",
         "price": 5.29,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/h/choc11709687113.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/c/h/choc11709687113.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "饮品/乳品"
     },
     {
         "id": 7148,
         "name_en": "SUPER WC HAZELNUT 15SX21G",
         "name_zh": "超级厕所榛子 15SX21G",
         "price": 14.3,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/0/706083261761206545.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/7/0/706083261761206545.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     },
     {
         "id": 7149,
         "name_en": "NUTRIFRES SOURSOP 1000GM",
         "name_zh": "NUTRIFRES 刺果番荔枝 1000GM",
         "price": 9.5,
-        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/367/9555123709367/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg"
+        "image": "https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/367/9555123709367/ShotType1_540x540.jpg/jcr:content/renditions/plp-large.jpeg",
+        "category": "其他"
     }
 ]
