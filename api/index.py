@@ -142,14 +142,49 @@ def read_root():
                 renderCart();
             }
 
-            function renderCart() {
-                const panel = document.getElementById('cart-panel');
-                if(cart.length === 0) { panel.style.display='none'; return; }
-                panel.style.display='block';
-                let total = cart.reduce((sum, item) => sum + item.price, 0);
-                document.getElementById('cart-items').innerHTML = cart.map((it, idx) => `<div>• ${it.name} (${it.price}) <span onclick="cart.splice(${idx},1);renderCart()" style="color:red; cursor:pointer;">[×]</span></div>`).join('');
-                document.getElementById('cart-total').innerText = total.toFixed(2);
-            }
+           function renderCart() {
+    const panel = document.getElementById('cart-panel');
+    if (cart.length === 0) {
+        panel.style.display = 'none';
+        return;
+    }
+    panel.style.display = 'block';
+
+    // 1. 获取商品图库（由于购物车里只有名字，我们需要从 products 列表匹配图）
+    fetch('/api/products').then(res => res.json()).then(products => {
+        const imgMap = {};
+        products.forEach(p => {
+            imgMap[p.name_zh] = p.image;
+            imgMap[p.name_en] = p.image;
+        });
+
+        let total = 0;
+        let html = '<div style="max-height: 200px; overflow-y: auto;">';
+        
+        cart.forEach((item, index) => {
+            total += item.price;
+            const itemImg = imgMap[item.name] || 'https://via.placeholder.com/40';
+            
+            html += `
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ddd;">
+                <div style="display: flex; align-items: center; flex: 1;">
+                    <span style="font-size: 12px; color: #888; width: 20px;">${index + 1}.</span>
+                    <img src="${itemImg}" style="width: 30px; height: 30px; object-fit: contain; margin-right: 10px; border-radius: 4px; background: #fff;">
+                    <div style="font-size: 13px; color: #333; line-height: 1.2;">${item.name}</div>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <span style="font-weight: bold; color: #333; margin-right: 10px;">${item.price.toFixed(2)}</span>
+                    <span onclick="cart.splice(${index},1); renderCart()" style="color: #ff4d4f; cursor: pointer; font-weight: bold; padding: 5px;">✕</span>
+                </div>
+            </div>`;
+        });
+        
+        html += '</div>';
+
+        document.getElementById('cart-items').innerHTML = html;
+        document.getElementById('cart-total').innerText = total.toFixed(2);
+    });
+}
 
             function checkout() {
                 const total = parseFloat(document.getElementById('cart-total').innerText);
