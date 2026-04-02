@@ -19,23 +19,19 @@ class PurchaseRequest(BaseModel):
     items: list
     total_price: float
 
-# --- 2. 内存数据库 (初始数据) ---
-# 提醒：在 Vercel 环境下，重启后数据会恢复为此初始状态
+# --- 2. 内存数据库 ---
 sailors_db = {
-    "001": {"id": "001", "name": "CAPT XI JUNQI", "balance": 8888.0, "role": "Master"},
+    "001": {"id": "001", "name": "CAPT", "balance": 8888.0, "role": "Master"},
     "002": {"id": "002", "name": "FAN JINZHAO", "balance": 5000.0, "role": "C/O"},
 }
-orders_db = []
+orders_db = [] # 存储所有账单
 
-# --- 3. 存储保护逻辑 (防止 Vercel 500 错误) ---
+# --- 3. 存储保护 ---
 def safe_save():
-    """尝试持久化数据，若在只读环境则优雅跳过"""
     try:
-        # 仅在本地开发环境尝试写入，云端失败不报错
         with open("sailors_local.json", "w", encoding="utf-8") as f:
             json.dump(sailors_db, f, indent=4, ensure_ascii=False)
-    except:
-        pass
+    except: pass
 
 # --- 4. 货单读取 ---
 def load_real_products():
@@ -45,9 +41,9 @@ def load_real_products():
             with open(path, "r", encoding="utf-8") as f:
                 return json.load(f)
         except: pass
-    return [{"name_en": "No Data", "name_zh": "未找到货单", "price": 0, "image": ""}]
+    return []
 
-# --- 5. 页面路由 ---
+# --- 5. 主页面路由 (包含“我的订单”功能) ---
 @app.get("/", response_class=HTMLResponse)
 def read_root():
     return """
@@ -56,22 +52,25 @@ def read_root():
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>🚢 M/T FELI 管理系统</title>
+        <title>M/T FELI </title>
         <style>
-            :root { --navy: #001f3f; --gold: #ffd700; --red: #ff4d4f; }
+            :root { --navy: #001f3f; --gold: #ffd700; --red: #ff4d4f; --blue: #007bff; }
             body { font-family: sans-serif; background: var(--navy); color: white; margin:0; padding:10px; }
             .card { background: white; color: #333; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
             #login-screen { position: fixed; top:0; left:0; width:100%; height:100%; background: var(--navy); z-index:100; display:flex; align-items:center; justify-content:center; flex-direction:column; }
             .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
             .p-card { background: white; color: #333; padding: 10px; border-radius: 8px; text-align:center; }
             .p-card img { width: 80px; height: 80px; object-fit: contain; }
-            .cart-panel { position: fixed; bottom: 0; left:0; width:100%; background: #f1f1f1; color:#333; padding:15px; display:none; border-radius: 20px 20px 0 0; box-shadow: 0 -5px 15px rgba(0,0,0,0.3); }
-            .btn { border:none; padding:10px; border-radius:5px; cursor:pointer; font-weight:bold; width:100%; }
+            .cart-panel { position: fixed; bottom: 0; left:0; width:100%; background: #f1f1f1; color:#333; padding:15px; display:none; border-radius: 20px 20px 0 0; }
+            .btn { border:none; padding:10px; border-radius:5px; cursor:pointer; font-weight:bold; }
+            /* 弹出层样式 */
+            .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:200; overflow-y:auto; }
+            .modal-content { background:white; color:#333; margin:20px; padding:20px; border-radius:10px; }
         </style>
     </head>
     <body>
         <div id="login-screen">
-            <h2 style="color:var(--gold)">🚢 M/T FELI 强攻号</h2>
+            <h2 style="color:var(--gold)">🚢 M/T FELI 超市</h2>
             <input type="text" id="login-id" placeholder="输入编号 (如 001)" style="padding:12px; width:200px; border-radius:5px; border:none;">
             <button onclick="login()" style="margin-top:10px; width:224px; padding:10px; background:var(--gold); border:none; border-radius:5px; cursor:pointer;">登 录</button>
         </div>
@@ -79,18 +78,29 @@ def read_root():
         <div id="main-content" style="display:none;">
             <div class="card">
                 <h3 id="u-name">欢迎</h3>
-                <p>余额: <span id="u-balance" style="color:red; font-weight:bold;">0</span> FELI</p>
-                <button onclick="location.reload()" style="width:80px; font-size:12px;">切换账号</button>
+                <p>余额: <span id="u-balance" style="color:var(--red); font-weight:bold;">0</span> FELI</p>
+                <button onclick="showMyOrders()" style="background:var(--blue); color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer;">📜 我的订单历史</button>
+                <button onclick="location.reload()" style="background:#999; color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; margin-left:10px;">注销</button>
             </div>
-
             <div class="products-grid" id="products-grid"></div>
         </div>
 
         <div id="cart-panel" class="cart-panel">
-            <h4 style="margin-top:0;">🛒 购物车</h4>
-            <div id="cart-items" style="max-height:100px; overflow-y:auto; font-size:13px;"></div>
-            <div style="margin:10px 0; font-weight:bold; border-top:1px solid #ccc; padding-top:5px;">总计: <span id="cart-total">0</span> FELI</div>
-            <button onclick="checkout()" style="background:var(--red); color:white;" class="btn">生成账单并支付</button>
+            <h4 style="margin:0 0 10px 0;">🛒 待结账单</h4>
+            <div id="cart-items" style="font-size:13px; margin-bottom:10px;"></div>
+            <div style="font-weight:bold; border-top:1px solid #ccc; padding-top:5px;">总计: <span id="cart-total">0</span> FELI</div>
+            <button onclick="checkout()" style="background:var(--red); color:white; width:100%; margin-top:10px;" class="btn">立即支付</button>
+        </div>
+
+        <div id="order-modal" class="modal">
+            <div class="modal-content">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>我的购买记录</h3>
+                    <button onclick="closeModal()" style="font-size:20px; border:none; background:none; cursor:pointer;">&times;</button>
+                </div>
+                <hr>
+                <div id="my-orders-list">正在加载数据...</div>
+            </div>
         </div>
 
         <script>
@@ -136,7 +146,7 @@ def read_root():
                 if(cart.length === 0) { panel.style.display='none'; return; }
                 panel.style.display='block';
                 let total = cart.reduce((sum, item) => sum + item.price, 0);
-                document.getElementById('cart-items').innerHTML = cart.map((it, idx) => `<div>${it.name} - ${it.price} <span onclick="cart.splice(${idx},1);renderCart()" style="color:red;">[×]</span></div>`).join('');
+                document.getElementById('cart-items').innerHTML = cart.map((it, idx) => `<div>• ${it.name} (${it.price}) <span onclick="cart.splice(${idx},1);renderCart()" style="color:red; cursor:pointer;">[×]</span></div>`).join('');
                 document.getElementById('cart-total').innerText = total.toFixed(2);
             }
 
@@ -157,12 +167,36 @@ def read_root():
                     }
                 });
             }
+
+            // --- 新增：查看个人订单逻辑 ---
+            function showMyOrders() {
+                document.getElementById('order-modal').style.display = 'block';
+                fetch('/api/admin/orders').then(res => res.json()).then(allOrders => {
+                    // 过滤出当前登录用户的订单
+                    const myOrders = allOrders.filter(o => o.user_id === user.id).reverse();
+                    if(myOrders.length === 0) {
+                        document.getElementById('my-orders-list').innerHTML = "<p>暂无购买记录。</p>";
+                        return;
+                    }
+                    let html = '';
+                    myOrders.forEach(o => {
+                        html += `<div style="border-bottom:1px solid #eee; padding:10px 0;">
+                            <div style="font-size:12px; color:#666;">${o.time}</div>
+                            <div style="font-weight:bold; color:var(--red);">支出: ${o.total.toFixed(2)} FELI</div>
+                            <div style="font-size:12px; color:#333;">品项: ${o.items.map(i => i.name).join(', ')}</div>
+                        </div>`;
+                    });
+                    document.getElementById('my-orders-list').innerHTML = html;
+                });
+            }
+
+            function closeModal() { document.getElementById('order-modal').style.display='none'; }
         </script>
     </body>
     </html>
     """
 
-# --- 6. API 接口 ---
+# --- 6. 后端 API ---
 
 @app.get("/api/sailors")
 def get_sailors():
@@ -181,23 +215,25 @@ def checkout(req: PurchaseRequest):
     if sailor["balance"] >= req.total_price:
         sailor["balance"] = round(sailor["balance"] - req.total_price, 2)
         
-        # 记录账单（存入内存日志）
         order = {
             "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "user_id": req.sailor_id, # 增加 ID 识别，方便过滤
             "user": sailor["name"],
             "items": req.items,
             "total": req.total_price
         }
         orders_db.append(order)
-        print(f"💰 账单生成: {order}") # 在 Vercel Logs 中可以查看
-        
-        # 尝试保存，失败也不影响当前运行
         safe_save()
         
-        return {"success": True, "message": "支付成功，账单已存入系统", "new_balance": sailor["balance"]}
+        return {"success": True, "message": "支付成功！", "new_balance": sailor["balance"]}
     return {"success": False, "message": "余额不足"}
 
 @app.get("/api/admin/orders")
 def view_orders():
-    """王船长查看账单的后台接口"""
     return orders_db
+
+# 可视化管理后台 (王船长专用)
+@app.get("/admin", response_class=HTMLResponse)
+def admin_page():
+    # 这里引用之前发给你的可视化代码即可
+    return "请https://feli-market.vercel.app//api/admin/orders"
