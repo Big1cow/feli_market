@@ -56,14 +56,21 @@ def read_root():
         </div>
         <div id="products"></div>
         <script>
-            // 简单测试逻辑
-            fetch('/api/products').then(res => res.json()).then(data => {
-                let html = '';
-                data.forEach(item => {
-                    html += `<div class="card"><h3>${item.name}</h3><p>价格: ${item.price} FELI</p><button class="btn">购买</button></div>`;
-                });
-                document.getElementById('products').innerHTML = html;
-            });
+         // 在 script 标签里的 fetch 逻辑中修改
+fetch('/api/products').then(res => res.json()).then(data => {
+    let html = '';
+    data.forEach(item => {
+        // 这里加入了 <img> 标签来显示抓到的图片
+        html += `
+        <div class="card">
+            <img src="${item.image}" style="width:100px; height:100px; object-fit:contain;">
+            <h3>${item.name}</h3>
+            <p>价格: ${item.price} FELI</p>
+            <button class="btn">购买</button>
+        </div>`;
+    });
+    document.getElementById('products').innerHTML = html;
+});
         </script>
     </body>
     </html>
