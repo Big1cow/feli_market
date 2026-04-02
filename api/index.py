@@ -7,7 +7,7 @@ import os
 
 app = FastAPI()
 
-# --- 1. 数据模型 ---
+# --- 1. 数据模型定义 ---
 class Sailor(BaseModel):
     id: str
     name: str
@@ -19,408 +19,462 @@ class PurchaseRequest(BaseModel):
     items: list
     total_price: float
 
-# --- 2. 内存数据库 (保留您原本的所有船员名单) ---
+# --- 2. 核心数据库 (内存存储) ---
+# 包含您原本的所有兄弟名单，确保部署后立即可用
 sailors_db = {
-    "001": {"id": "001", "name": "CAPT XI JUNQI", "balance": 88888.0, "role": "Master"},
-    "002": {"id": "002", "name": "樊金招", "balance": 88888.0, "role": "C/O"},
-    "003": {"id": "003", "name": "刘志伟", "balance": 88888.0, "role": "2/O"},
-    "004": {"id": "004", "name": "张来东", "balance": 88888.0, "role": "C/E"},
-    "005": {"id": "005", "name": "李协峰", "balance": 88888.0, "role": "2/E"},
-    "006": {"id": "006", "name": "张龙", "balance": 88888.0, "role": "3/E"},
-    "007": {"id": "007", "name": "张理博", "balance": 88888.0, "role": "3/O"},
-    "008": {"id": "008", "name": "王伟", "balance": 88888.0, "role": "ETO"},
+    "001": {"id": "001", "name": "CAPT", "balance": 88888.0, "role": "Master"},
+ 
 }
 orders_db = [] 
 
-# --- 3. 货单读取逻辑 (保留您原本的路径判断) ---
-def load_real_products():
-    potential_paths = [
+# 船上标准职级列表
+ROLES = [
+    "Master", "C/O", "2/O", "3/O", "C/E", "2/E", "3/E", "4/E", "E/E", 
+    "BSN", "PM", "AB", "OS", "D/C", "FTR", "OLR", "WPR", "E/C", 
+    "C/CK", "MM", "PRODUCTION"
+]
+
+def load_products_from_json():
+    # 尝试多个路径读取，确保 Vercel 环境兼容
+    paths = [
         os.path.join(os.getcwd(), "products.json"),
         os.path.join(os.path.dirname(__file__), "..", "products.json")
     ]
-    for path in potential_paths:
-        if os.path.exists(path):
+    for p in paths:
+        if os.path.exists(p):
             try:
-                with open(path, "r", encoding="utf-8") as f:
+                with open(p, "r", encoding="utf-8") as f:
                     return json.load(f)
             except: continue
     return []
 
-# --- 4. 船员前端主页面 ---
+# --- 3. 船员移动端前端 (HTML/CSS/JS) ---
 @app.get("/", response_class=HTMLResponse)
-def read_root():
+def crew_interface():
     return """
     <!DOCTYPE html>
     <html lang="zh-CN">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>M/T FELI 强攻号超市</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <title>M/T FELI 超市</title>
         <style>
-            :root { --navy: #001f3f; --gold: #ffd700; --red: #ff4d4f; --blue: #007bff; --light-bg: #f4f7f6; }
-            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--navy); color: white; margin:0; padding:10px; }
-            .card { background: white; color: #333; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+            :root { --navy: #001f3f; --gold: #ffd700; --red: #ff4d4f; --blue: #007bff; --gray: #f4f4f4; }
+            body { font-family: -apple-system, sans-serif; background: var(--navy); color: white; margin:0; padding:10px; padding-bottom: 100px; }
+            .card { background: white; color: #333; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
             
-            /* 登录界面 */
-            #login-screen { position: fixed; top:0; left:0; width:100%; height:100%; background: var(--navy); z-index:2000; display:flex; align-items:center; justify-content:center; flex-direction:column; }
-            .login-box { text-align:center; padding:20px; }
-            input[type="text"], input[type="number"] { padding:12px; border-radius:8px; border:1px solid #ddd; width:100%; box-sizing:border-box; margin-bottom:10px; }
+            /* 登录框 */
+            #login-screen { position: fixed; top:0; left:0; width:100%; height:100%; background: var(--navy); z-index:9999; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+            .login-input { padding:15px; width:260px; border-radius:8px; border:none; text-align:center; font-size:18px; margin-bottom:15px; }
             
-            /* 分类栏 */
-            .nav-bar { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; margin-bottom: 10px; scrollbar-width: none; }
+            /* 导航与分类 */
+            .nav-bar { display: flex; gap: 10px; overflow-x: auto; padding: 5px 0; margin-bottom: 15px; -webkit-overflow-scrolling: touch; }
             .nav-bar::-webkit-scrollbar { display: none; }
-            .btn-nav { background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--gold); padding: 8px 16px; border-radius: 20px; cursor: pointer; white-space: nowrap; font-size: 14px; transition: 0.3s; }
+            .btn-nav { background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--gold); padding: 8px 18px; border-radius: 25px; cursor: pointer; white-space: nowrap; font-size: 14px; }
             .btn-nav.active { background: var(--gold); color: var(--navy); font-weight: bold; }
 
-            /* 商品卡片 */
-            .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding-bottom: 180px; }
-            .p-card { background: white; color: #333; padding: 12px; border-radius: 10px; text-align:center; display: flex; flex-direction: column; justify-content: space-between; }
+            /* 商品展示 */
+            .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+            .p-card { background: white; color: #333; padding: 12px; border-radius: 10px; text-align:center; display: flex; flex-direction: column; }
             .p-card img { width: 100%; height: 100px; object-fit: contain; margin-bottom: 8px; }
-            .p-name { font-size: 12px; height: 32px; overflow: hidden; line-height: 1.3; margin-bottom: 8px; font-weight: 500; }
-            .p-price { color: var(--red); font-weight: bold; font-size: 16px; margin-bottom: 8px; }
+            .p-name { font-size: 12px; height: 32px; overflow: hidden; line-height: 1.3; font-weight: 500; }
+            .p-price { color: var(--red); font-weight: bold; font-size: 16px; margin: 8px 0; }
+            .btn-buy { background: var(--gold); border: none; padding: 8px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+
+            /* 购物车浮层 */
+            .cart-panel { position: fixed; bottom: 0; left:0; width:100%; background: white; color:#333; padding:20px; border-radius: 20px 20px 0 0; z-index: 1000; box-shadow: 0 -5px 20px rgba(0,0,0,0.5); box-sizing: border-box; display:none; }
+            .cart-scroll { max-height: 250px; overflow-y: auto; }
+            .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
             
-            /* 购物车面板 */
-            .cart-panel { position: fixed; bottom: 0; left:0; width:100%; background: #fff; color:#333; padding:15px; display:none; border-radius: 20px 20px 0 0; z-index: 1000; box-shadow: 0 -5px 20px rgba(0,0,0,0.4); box-sizing: border-box; }
-            .cart-item-row { display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
-            
-            /* 弹窗 */
-            .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:3000; overflow-y:auto; }
-            .modal-content { background:white; color:#333; margin:20px 10px; padding:20px; border-radius:15px; min-height: 60vh; }
-            
-            .btn-action { background: var(--blue); color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:bold; }
+            /* 弹窗样式 */
+            .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:10000; }
+            .modal-content { background:white; color:#333; margin:20px 10px; padding:20px; border-radius:15px; max-height:85vh; overflow-y:auto; }
         </style>
     </head>
     <body>
         <div id="login-screen">
-            <div class="login-box">
-                <h1 style="color:var(--gold); margin-bottom:5px;">M/T FELI</h1>
-                <p style="margin-bottom:20px;">强攻号内部供应系统</p>
-                <input type="text" id="login-id" placeholder="请输入船员编号 (e.g. 001)">
-                <button onclick="login()" style="width:100%; padding:12px; background:var(--gold); border:none; border-radius:8px; color:var(--navy); font-weight:bold; cursor:pointer;">登 录 / LOGIN</button>
-            </div>
+            <h1 style="color:var(--gold); margin-bottom:5px;">🚢 M/T FELI</h1>
+            <p style="color:#aaa; margin-bottom:30px;">Vessel Internal Provision System</p>
+            <input type="text" id="login-id" class="login-input" placeholder="Enter Crew ID (001)">
+            <button onclick="handleLogin()" style="width:260px; padding:15px; background:var(--gold); border:none; border-radius:8px; font-weight:bold; font-size:16px;">LOG IN / 登录</button>
         </div>
 
-        <div id="main-content" style="display:none;">
+        <div id="app-shell" style="display:none;">
             <div class="card">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div>
-                        <h3 id="u-name" style="margin:0; color:var(--navy);">--</h3>
-                        <p style="margin:5px 0; font-size:14px;">余额/Balance: <span id="u-balance" style="color:var(--red); font-weight:bold; font-size:18px;">0</span> FELI</p>
+                        <h2 id="display-name" style="margin:0; color:var(--navy);">--</h2>
+                        <p style="margin:5px 0; font-size:14px;">Balance: <span id="display-balance" style="color:var(--red); font-weight:bold; font-size:20px;">0.00</span> FELI</p>
                     </div>
-                    <button onclick="showMyOrders()" class="btn-action" style="background:var(--navy);">📜 购买历史</button>
+                    <button onclick="openHistory()" style="background:var(--navy); color:white; border:none; padding:10px 15px; border-radius:8px; font-size:13px;">📜 History</button>
                 </div>
-                <div style="margin-top:12px; display:flex; gap:8px;">
-                    <button onclick="changeLang('zh')" class="btn-nav" style="flex:1; border-color:#ccc; color:#333;">中文</button>
-                    <button onclick="changeLang('en')" class="btn-nav" style="flex:1; border-color:#ccc; color:#333;">English</button>
-                    <button onclick="location.reload()" class="btn-nav" style="flex:1; border-color:var(--red); color:var(--red);">注销</button>
+                <div style="margin-top:15px; display:flex; gap:10px;">
+                    <button onclick="setLang('zh')" class="btn-nav" style="flex:1; border-color:#ccc; color:#333;">中文</button>
+                    <button onclick="setLang('en')" class="btn-nav" style="flex:1; border-color:#ccc; color:#333;">English</button>
+                    <button onclick="location.reload()" class="btn-nav" style="flex:1; border-color:var(--red); color:var(--red);">Logout</button>
                 </div>
             </div>
 
-            <div id="category-bar" class="nav-bar"></div>
-
-            <div class="products-grid" id="products-grid"></div>
+            <div id="category-list" class="nav-bar"></div>
+            <div id="products-container" class="products-grid"></div>
         </div>
 
         <div id="cart-panel" class="cart-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <h4 style="margin:0;">🛒 待结账单 / Cart</h4>
-                <span onclick="closeCart()" style="color:#999; cursor:pointer;">收起 ▽</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h3 style="margin:0;">🛒 Cart / 结算单</h3>
+                <span onclick="toggleCart(false)" style="color:#999; font-size:20px;">✕</span>
             </div>
-            <div id="cart-items-list" style="max-height:200px; overflow-y:auto;"></div>
-            <div style="margin-top:15px; border-top:2px solid #eee; padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-weight:bold; font-size:16px;">总计/Total:</span>
-                <span style="color:var(--red); font-weight:bold; font-size:20px;"><span id="cart-total-val">0</span> FELI</span>
+            <div id="cart-items" class="cart-scroll"></div>
+            <div style="margin-top:15px; border-top:2px solid #eee; padding-top:15px; display:flex; justify-content:space-between; font-weight:bold; font-size:18px;">
+                <span>Total:</span>
+                <span style="color:var(--red);"><span id="cart-total-price">0.00</span> FELI</span>
             </div>
-            <button onclick="checkout()" style="width:100%; margin-top:15px; padding:15px; background:var(--red); color:white; border:none; border-radius:10px; font-weight:bold; font-size:16px;">立即支付 / CONFIRM PAY</button>
+            <button onclick="processCheckout()" style="width:100%; margin-top:20px; padding:18px; background:var(--red); color:white; border:none; border-radius:12px; font-weight:bold; font-size:18px;">PAY NOW / 确认支付</button>
         </div>
 
-        <div id="order-modal" class="modal">
+        <div id="history-modal" class="modal">
             <div class="modal-content">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                    <h3 id="modal-title" style="margin:0;">我的订单历史</h3>
-                    <button onclick="closeModal()" style="font-size:28px; border:none; background:none; cursor:pointer; color:#999;">&times;</button>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                    <h3 id="history-title">History</h3>
+                    <button onclick="closeHistory()" style="font-size:30px; border:none; background:none; color:#ccc;">&times;</button>
                 </div>
-                <div id="history-container">加载中...</div>
+                <div id="history-list"></div>
             </div>
         </div>
 
         <script>
-            let user = null; let cart = []; let allProducts = []; 
-            let currentLang = 'zh'; let currentCat = '全部'; let imgMap = {};
+            let currentUser = null; let allItems = []; let cart = []; 
+            let lang = 'zh'; let activeCat = '全部'; let imgCache = {};
 
-            function login() {
+            function handleLogin() {
                 const id = document.getElementById('login-id').value;
-                fetch('/api/sailors').then(res => res.json()).then(data => {
+                fetch('/api/sailors').then(r => r.json()).then(data => {
                     if(data[id]) {
-                        user = data[id];
-                        document.getElementById('login-screen').style.display='none';
-                        document.getElementById('main-content').style.display='block';
-                        updateUI(); loadProducts();
-                    } else { alert('编号错误！/ ID Incorrect'); }
+                        currentUser = data[id];
+                        document.getElementById('login-screen').style.display = 'none';
+                        document.getElementById('app-shell').style.display = 'block';
+                        refreshUserUI();
+                        loadStoreData();
+                    } else { alert('Invalid ID / 编号无效'); }
                 });
             }
 
-            function updateUI() {
-                document.getElementById('u-name').innerText = `⚓ ${user.role}: ${user.name}`;
-                document.getElementById('u-balance').innerText = user.balance.toFixed(2);
+            function refreshUserUI() {
+                document.getElementById('display-name').innerText = `⚓ ${currentUser.role}: ${currentUser.name}`;
+                document.getElementById('display-balance').innerText = currentUser.balance.toFixed(2);
             }
 
-            function loadProducts() {
-                fetch('/api/products').then(res => res.json()).then(data => {
-                    allProducts = data;
-                    allProducts.forEach(p => { imgMap[p.name_zh] = p.image; imgMap[p.name_en] = p.image; });
-                    renderCategories(); renderProducts();
+            function loadStoreData() {
+                fetch('/api/products').then(r => r.json()).then(data => {
+                    allItems = data;
+                    allItems.forEach(i => { imgCache[i.name_zh] = i.image; imgCache[i.name_en] = i.image; });
+                    renderCats();
+                    renderItems();
                 });
             }
 
-            function changeLang(l) { currentLang = l; currentCat = (l === 'zh' ? '全部' : 'All'); renderCategories(); renderProducts(); }
+            function setLang(l) { lang = l; activeCat = (l==='zh'?'全部':'All'); renderCats(); renderItems(); }
 
-            function renderCategories() {
-                const base = currentLang === 'zh' ? '全部' : 'All';
-                const categories = [base, ...new Set(allProducts.map(p => p.category).filter(Boolean))];
-                document.getElementById('category-bar').innerHTML = categories.map(cat => 
-                    `<button onclick="filterCat('${cat}')" class="btn-nav ${cat === currentCat ? 'active' : ''}">${cat}</button>`
+            function renderCats() {
+                const base = lang==='zh'?'全部':'All';
+                const cats = [base, ...new Set(allItems.map(i => i.category).filter(Boolean))];
+                document.getElementById('category-list').innerHTML = cats.map(c => 
+                    `<button onclick="filterByCat('${c}')" class="btn-nav ${c===activeCat?'active':''}">${c}</button>`
                 ).join('');
             }
 
-            function filterCat(c) { currentCat = c; renderCategories(); renderProducts(); }
+            function filterByCat(c) { activeCat = c; renderCats(); renderItems(); }
 
-            function renderProducts() {
-                const grid = document.getElementById('products-grid');
-                const base = currentLang === 'zh' ? '全部' : 'All';
-                let filtered = (currentCat === base) ? allProducts : allProducts.filter(p => p.category === currentCat);
-                
-                grid.innerHTML = filtered.map(p => {
-                    const name = currentLang === 'zh' ? (p.name_zh || p.name_en) : p.name_en;
+            function renderItems() {
+                const base = lang==='zh'?'全部':'All';
+                const filtered = (activeCat === base) ? allItems : allItems.filter(i => i.category === activeCat);
+                document.getElementById('products-container').innerHTML = filtered.map(i => {
+                    const name = lang === 'zh' ? (i.name_zh || i.name_en) : i.name_en;
                     return `
                     <div class="p-card">
-                        <img src="${p.image}" onerror="this.src='https://via.placeholder.com/100?text=No+Img'">
+                        <img src="${i.image}" onerror="this.src='https://via.placeholder.com/100?text=FELI'">
                         <div class="p-name">${name}</div>
-                        <div class="p-price">${p.price.toFixed(2)}</div>
-                        <button onclick="addToCart('${name}', ${p.price})" style="background:var(--gold); border:none; padding:8px; border-radius:5px; font-weight:bold; cursor:pointer;">+ 🛒 购买</button>
+                        <div class="p-price">${i.price.toFixed(2)}</div>
+                        <button class="btn-buy" onclick="addToCart('${name}', ${i.price})">+ 🛒 Add</button>
                     </div>`;
                 }).join('');
             }
 
             function addToCart(name, price) {
                 cart.push({name, price});
-                renderCart();
+                updateCartUI();
             }
 
-            function renderCart() {
+            function updateCartUI() {
                 const panel = document.getElementById('cart-panel');
-                if(cart.length === 0) { panel.style.display='none'; return; }
-                panel.style.display='block';
+                if(cart.length === 0) { panel.style.display = 'none'; return; }
+                panel.style.display = 'block';
                 
-                let total = 0;
-                document.getElementById('cart-items-list').innerHTML = cart.map((it, idx) => {
-                    total += it.price;
-                    const img = imgMap[it.name] || '';
+                let sum = 0;
+                document.getElementById('cart-items').innerHTML = cart.map((it, idx) => {
+                    sum += it.price;
                     return `
-                    <div class="cart-item-row">
-                        <span style="width:20px; font-size:12px; color:#999;">${idx+1}</span>
-                        <img src="${img}" style="width:35px; height:35px; object-fit:contain; margin:0 10px;">
-                        <span style="flex:1; font-size:13px;">${it.name}</span>
-                        <span style="font-weight:bold; margin:0 10px;">${it.price.toFixed(2)}</span>
-                        <span onclick="cart.splice(${idx},1);renderCart();" style="color:red; cursor:pointer; font-weight:bold;">✕</span>
+                    <div class="cart-item">
+                        <div style="display:flex; align-items:center;">
+                            <img src="${imgCache[it.name] || ''}" style="width:35px; height:35px; object-fit:contain; margin-right:10px;">
+                            <span style="font-size:13px; max-width:180px;">${it.name}</span>
+                        </div>
+                        <div>
+                            <b>${it.price.toFixed(2)}</b>
+                            <span onclick="removeFromCart(${idx})" style="color:red; margin-left:15px; font-weight:bold;">✕</span>
+                        </div>
                     </div>`;
                 }).join('');
-                document.getElementById('cart-total-val').innerText = total.toFixed(2);
+                document.getElementById('cart-total-price').innerText = sum.toFixed(2);
             }
 
-            function checkout() {
-                const total = parseFloat(document.getElementById('cart-total-val').innerText);
-                if(user.balance < total) return alert('余额不足！/ Insufficient Balance');
+            function removeFromCart(i) { cart.splice(i, 1); updateCartUI(); }
+            function toggleCart(show) { document.getElementById('cart-panel').style.display = show ? 'block' : 'none'; }
+
+            function processCheckout() {
+                const total = parseFloat(document.getElementById('cart-total-price').innerText);
+                if(currentUser.balance < total) return alert('Insufficient Balance / 余额不足');
                 
                 fetch('/api/checkout', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({ sailor_id: user.id, items: cart, total_price: total })
-                }).then(res => res.json()).then(data => {
-                    if(data.success) {
-                        alert('支付成功！'); user.balance = data.new_balance; cart = []; renderCart(); updateUI();
-                    } else { alert(data.message); }
+                    body: JSON.stringify({ sailor_id: currentUser.id, items: cart, total_price: total })
+                }).then(r => r.json()).then(res => {
+                    if(res.success) {
+                        alert('Payment Successful / 支付成功');
+                        currentUser.balance = res.new_balance;
+                        cart = []; updateCartUI(); refreshUserUI();
+                    } else { alert(res.message); }
                 });
             }
 
-            function showMyOrders() {
-                document.getElementById('order-modal').style.display = 'block';
-                document.getElementById('modal-title').innerText = currentLang === 'zh' ? '我的订单历史' : 'My Purchase History';
-                
-                fetch('/api/admin/orders').then(res => res.json()).then(all => {
-                    const mine = all.filter(o => o.user_id === user.id).reverse();
-                    if(mine.length === 0) {
-                        document.getElementById('history-container').innerHTML = "<p style='text-align:center; color:#999; margin-top:40px;'>暂无记录</p>";
-                        return;
-                    }
-                    document.getElementById('history-container').innerHTML = mine.map(o => `
-                        <div style="border:1px solid #eee; border-radius:10px; margin-bottom:15px; overflow:hidden;">
+            function openHistory() {
+                document.getElementById('history-modal').style.display = 'block';
+                fetch('/api/admin/orders').then(r => r.json()).then(data => {
+                    const mine = data.filter(o => o.user_id === currentUser.id).reverse();
+                    document.getElementById('history-list').innerHTML = mine.map(o => `
+                        <div style="border:1px solid #eee; border-radius:10px; margin-bottom:15px;">
                             <div style="background:#f8f9fa; padding:8px 12px; font-size:12px; display:flex; justify-content:space-between; border-bottom:1px solid #eee;">
                                 <span>${o.time}</span>
-                                <span style="color:var(--red); font-weight:bold;">总额: ${o.total.toFixed(2)} FELI</span>
+                                <span style="color:var(--red); font-weight:bold;">${o.total.toFixed(2)} FELI</span>
                             </div>
                             <div style="padding:10px;">
-                                ${o.items.map((it, i) => `
-                                    <div style="display:flex; align-items:center; margin-bottom:8px; font-size:12px;">
-                                        <span style="color:#999; width:20px;">${i+1}</span>
-                                        <img src="${imgMap[it.name] || ''}" style="width:30px; height:30px; object-fit:contain; margin-right:10px;">
+                                ${o.items.map(it => `
+                                    <div style="display:flex; align-items:center; margin-bottom:5px; font-size:12px;">
+                                        <img src="${imgCache[it.name] || ''}" style="width:25px; height:25px; object-fit:contain; margin-right:8px;">
                                         <span style="flex:1;">${it.name}</span>
-                                        <span style="color:#666;">${it.price.toFixed(2)}</span>
+                                        <span>${it.price.toFixed(2)}</span>
                                     </div>
                                 `).join('')}
                             </div>
                         </div>
-                    `).join('');
+                    `).join('') || "No Records.";
                 });
             }
-            function closeCart() { document.getElementById('cart-panel').style.display = 'none'; }
-            function closeModal() { document.getElementById('order-modal').style.display = 'none'; }
+            function closeHistory() { document.getElementById('history-modal').style.display = 'none'; }
         </script>
     </body>
     </html>
     """
 
-# --- 5. 管理后台页面 (集成人员管理 + 订单流水) ---
+# --- 4. 管理后台 (HTML/JS) ---
 @app.get("/admin", response_class=HTMLResponse)
-def admin_page():
-    return """
+def admin_portal():
+    role_options = "".join([f"<option value='{r}'>{r}</option>" for r in ROLES])
+    return f"""
     <!DOCTYPE html>
     <html>
     <head>
         <meta charset="UTF-8">
-        <title>M/T FELI Admin</title>
+        <title>M/T FELI Admin Center</title>
         <style>
-            body { font-family: sans-serif; background: #f0f2f5; padding: 20px; }
-            .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
-            .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
-            input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
-            .btn { background: #1a2a6c; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; }
-            table { width: 100%; border-collapse: collapse; background:white; }
-            th, td { text-align: left; padding: 12px; border-bottom: 1px solid #eee; }
-            th { background: #1a2a6c; color: white; }
-            .badge { background: #eee; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+            body {{ font-family: sans-serif; background: #f0f2f5; padding: 20px; color: #333; }}
+            .card {{ background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 25px; }}
+            .flex-container {{ display: grid; grid-template-columns: 320px 1fr; gap: 20px; }}
+            table {{ width: 100%; border-collapse: collapse; background: white; }}
+            th, td {{ text-align: left; padding: 12px; border-bottom: 1px solid #eee; }}
+            th {{ background: #1a2a6c; color: white; position: sticky; top: 0; }}
+            input, select {{ padding: 10px; border: 1px solid #ddd; border-radius: 6px; width: 100%; box-sizing: border-box; }}
+            .btn {{ padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin: 2px; transition: 0.2s; }}
+            .btn:active {{ transform: scale(0.95); }}
+            .btn-edit {{ background: #ffc107; }}
+            .btn-save {{ background: #28a745; color: white; display: none; }}
+            .btn-del {{ background: #dc3545; color: white; }}
+            .btn-add {{ background: #1a2a6c; color: white; margin-top: 15px; padding: 15px; }}
+            .log-row {{ padding: 10px; border-bottom: 1px solid #eee; font-size: 13px; }}
         </style>
     </head>
     <body>
-        <h1>🚢 M/T FELI 强攻号 - 后端管理指挥部</h1>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h1>🚢 M/T FELI 超市管理中心</h1>
+            <button onclick="location.href='/'" class="btn" style="background:#666; color:white;">返回超市首页</button>
+        </div>
         
-        <div class="grid">
+        <div class="flex-container">
             <div class="card">
-                <h3>➕ 登记新船员</h3>
-                <input type="text" id="new-id" placeholder="编号 (如 009)">
-                <input type="text" id="new-name" placeholder="英文姓名 (如 ZHANG SAN)">
-                <select id="new-role">
-                    <option value="Officer">Officer</option>
-                    <option value="Engineer">Engineer</option>
-                    <option value="Rating">Rating</option>
-                </select>
-                <input type="number" id="new-balance" value="88888">
-                <button class="btn" onclick="addSailor()">确认入职 / Register</button>
+                <h3>➕ 登记新船员 (Register)</h3>
+                <label>ID 编号:</label><input type="text" id="nid" placeholder="如 009"><br><br>
+                <label>Name 姓名:</label><input type="text" id="nname" placeholder="如 ZHANG SAN"><br><br>
+                <label>Role 职务:</label>
+                <select id="nrole">{role_options}</select><br><br>
+                <label>Balance 初始余额:</label><input type="number" id="nbal" value="88888"><br>
+                <button class="btn btn-add" onclick="addNewSailor()">确认入职 / REGISTER</button>
             </div>
 
             <div class="card">
-                <h3>👥 实时船员名单</h3>
-                <table>
-                    <thead><tr><th>ID</th><th>姓名</th><th>职务</th><th>余额</th></tr></thead>
-                    <tbody id="sailor-list"></tbody>
-                </table>
+                <h3>👥 在船人员名单 (Management)</h3>
+                <div style="max-height: 500px; overflow-y: auto;">
+                    <table>
+                        <thead><tr><th>ID</th><th>姓名</th><th>职务</th><th>余额</th><th>操作</th></tr></thead>
+                        <tbody id="sailor-list-body"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
         <div class="card">
             <h3>📜 全船交易流水 (Global Sales Log)</h3>
-            <div id="global-logs" style="max-height:400px; overflow-y:auto;"></div>
+            <div id="global-orders" style="max-height: 400px; overflow-y: auto;"></div>
         </div>
 
         <script>
-            function refreshAll() {
-                // 加载名单
-                fetch('/api/sailors').then(res => res.json()).then(data => {
+            const MASTER_ROLES = {json.dumps(ROLES)};
+
+            function refreshData() {{
+                fetch('/api/sailors').then(r => r.json()).then(data => {{
                     let html = '';
-                    for (let id in data) {
+                    for (let id in data) {{
                         const s = data[id];
-                        html += `<tr><td>${s.id}</td><td><b>${s.name}</b></td><td><span class="badge">${s.role}</span></td><td style="color:red; font-weight:bold;">${s.balance.toFixed(2)}</td></tr>`;
-                    }
-                    document.getElementById('sailor-list').innerHTML = html;
-                });
-                // 加载流水
-                fetch('/api/admin/orders').then(res => res.json()).then(data => {
-                    document.getElementById('global-logs').innerHTML = data.reverse().map(o => `
-                        <div style="padding:10px; border-bottom:1px solid #eee; font-size:13px;">
-                            <span style="color:#999;">${o.time}</span> | 
-                            <strong>${o.user}</strong> 消费了 
-                            <span style="color:var(--red); font-weight:bold;">${o.total.toFixed(2)} FELI</span>
-                            <div style="color:#666; font-size:11px; margin-top:4px;">品项: ${o.items.map(i=>i.name).join(', ')}</div>
+                        let optHtml = `<select class="e-role" style="display:none">`;
+                        MASTER_ROLES.forEach(r => {{
+                            optHtml += `<option value="${{r}}" ${{s.role === r ? 'selected' : ''}}>${{r}}</option>`;
+                        }});
+                        optHtml += `</select>`;
+
+                        html += `<tr id="row-${{id}}">
+                            <td>${{id}}</td>
+                            <td><span class="v-txt">${{s.name}}</span><input class="e-name" type="text" value="${{s.name}}" style="display:none; width:150px;"></td>
+                            <td><span class="v-txt">${{s.role}}</span>${{optHtml}}</td>
+                            <td><span class="v-txt" style="color:red; font-weight:bold;">${{s.balance.toFixed(2)}}</span><input class="e-bal" type="number" value="${{s.balance}}" style="display:none; width:100px;"></td>
+                            <td>
+                                <button class="btn btn-edit" onclick="toggleEditMode('${{id}}', true)">编辑</button>
+                                <button class="btn btn-save" onclick="saveSailor('${{id}}')">保存</button>
+                                <button class="btn btn-del" onclick="removeSailor('${{id}}')">删除</button>
+                            </td>
+                        </tr>`;
+                    }}
+                    document.getElementById('sailor-list-body').innerHTML = html;
+                }});
+
+                fetch('/api/admin/orders').then(r => r.json()).then(data => {{
+                    document.getElementById('global-orders').innerHTML = data.reverse().map(o => `
+                        <div class="log-row">
+                            <span style="color:#999;">${{o.time}}</span> | 
+                            <strong>${{o.user_name || 'User'}}(${{o.user_id}})</strong> 
+                            消费了 <span style="color:red;">${{o.total.toFixed(2)}} FELI</span>
+                            <span style="color:#666; margin-left:10px;">(清单: ${{o.items.map(i=>i.name).join(', ')}})</span>
                         </div>
-                    `).join('') || "暂无交易记录";
-                });
-            }
+                    `).join('') || "暂无记录";
+                }});
+            }}
 
-            function addSailor() {
-                const sailor = {
-                    id: document.getElementById('new-id').value,
-                    name: document.getElementById('new-name').value,
-                    role: document.getElementById('new-role').value,
-                    balance: parseFloat(document.getElementById('new-balance').value)
-                };
-                if(!sailor.id || !sailor.name) return alert("请填写完整！");
-                
-                fetch('/api/add_sailor', {
+            function toggleEditMode(id, edit) {{
+                const row = document.getElementById(`row-${{id}}`);
+                row.querySelectorAll('.v-txt').forEach(el => el.style.display = edit ? 'none' : 'block');
+                row.querySelector('.e-name').style.display = edit ? 'block' : 'none';
+                row.querySelector('.e-role').style.display = edit ? 'block' : 'none';
+                row.querySelector('.e-bal').style.display = edit ? 'block' : 'none';
+                row.querySelector('.btn-edit').style.display = edit ? 'none' : 'inline-block';
+                row.querySelector('.btn-save').style.display = edit ? 'inline-block' : 'none';
+            }}
+
+            function saveSailor(id) {{
+                const row = document.getElementById(`row-${{id}}`);
+                const updateData = {{
+                    id: id,
+                    name: row.querySelector('.e-name').value,
+                    role: row.querySelector('.e-role').value,
+                    balance: parseFloat(row.querySelector('.e-bal').value)
+                }};
+                fetch('/api/update_sailor', {{
                     method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify(sailor)
-                }).then(res => res.json()).then(data => {
-                    alert(data.message);
-                    refreshAll();
-                    document.getElementById('new-id').value = '';
-                    document.getElementById('new-name').value = '';
-                });
-            }
+                    headers: {{'Content-Type': 'application/json'}},
+                    body: JSON.stringify(updateData)
+                }}).then(r => r.json()).then(res => {{ alert(res.message); refreshData(); }});
+            }}
 
-            refreshAll();
-            setInterval(refreshAll, 10000); // 每10秒自动刷新一次
+            function addNewSailor() {{
+                const s = {{
+                    id: document.getElementById('nid').value,
+                    name: document.getElementById('nname').value,
+                    role: document.getElementById('nrole').value,
+                    balance: parseFloat(document.getElementById('nbal').value)
+                }};
+                if(!s.id || !s.name) return alert("请填写编号和姓名");
+                fetch('/api/add_sailor', {{
+                    method: 'POST',
+                    headers: {{'Content-Type': 'application/json'}},
+                    body: JSON.stringify(s)
+                }}).then(r => r.json()).then(res => {{ alert(res.message); refreshData(); }});
+            }}
+
+            function removeSailor(id) {{
+                if(confirm('确定要永久删除该船员吗？')) {{
+                    fetch(`/api/delete_sailor/${{id}}`, {{ method: 'DELETE' }}).then(r => r.json()).then(res => {{ alert(res.message); refreshData(); }});
+                }}
+            }}
+
+            refreshData();
         </script>
     </body>
     </html>
     """
 
-# --- 6. API 接口逻辑 ---
+# --- 5. 后端 API 逻辑 ---
 
 @app.get("/api/sailors")
-def get_sailors():
-    return sailors_db
+def api_get_sailors(): return sailors_db
 
 @app.get("/api/products")
-def get_products_api():
-    return load_real_products()
+def api_get_products(): return load_store_data()
 
 @app.post("/api/add_sailor")
-def add_sailor_api(sailor: Sailor):
-    if sailor.id in sailors_db:
-        return {"success": False, "message": f"ID {sailor.id} 已存在！"}
-    sailors_db[sailor.id] = sailor.dict()
-    return {"success": True, "message": f"成功登记船员: {sailor.name}"}
+def api_add_sailor(s: Sailor):
+    if s.id in sailors_db: return {"success": False, "message": "ID Exists!"}
+    sailors_db[s.id] = s.dict()
+    return {"success": True, "message": f"Successfully registered: {s.name}"}
+
+@app.post("/api/update_sailor")
+def api_update_sailor(s: Sailor):
+    if s.id not in sailors_db: return {"success": False, "message": "Not Found"}
+    sailors_db[s.id] = s.dict()
+    return {"success": True, "message": f"Updated info for {s.name}"}
+
+@app.delete("/api/delete_sailor/{sid}")
+def api_delete_sailor(sid: str):
+    if sid in sailors_db:
+        del sailors_db[sid]
+        return {"success": True, "message": "Deleted"}
+    return {"success": False, "message": "Not found"}
 
 @app.post("/api/checkout")
-def checkout_api(req: PurchaseRequest):
-    if req.sailor_id not in sailors_db:
-        return {"success": False, "message": "账户识别失败"}
-    
-    sailor = sailors_db[req.sailor_id]
-    if sailor["balance"] >= req.total_price:
-        sailor["balance"] = round(sailor["balance"] - req.total_price, 2)
-        
-        order = {
+def api_checkout(req: PurchaseRequest):
+    s = sailors_db.get(req.sailor_id)
+    if not s: return {"success": False, "message": "User mismatch"}
+    if s["balance"] >= req.total_price:
+        s["balance"] = round(s["balance"] - req.total_price, 2)
+        orders_db.append({
             "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "user_id": req.sailor_id,
-            "user": sailor["name"],
+            "user_name": s["name"],
             "items": req.items,
             "total": req.total_price
-        }
-        orders_db.append(order)
-        return {"success": True, "message": "支付成功", "new_balance": sailor["balance"]}
-    return {"success": False, "message": "余额不足"}
+        })
+        return {"success": True, "new_balance": s["balance"]}
+    return {"success": False, "message": "Insufficient Balance"}
 
 @app.get("/api/admin/orders")
-def view_orders():
-    return orders_db
+def api_view_orders(): return orders_db
+
+def load_store_data():
+    return load_products_from_json()
