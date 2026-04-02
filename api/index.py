@@ -170,26 +170,70 @@ def read_root():
             }
 
             // --- 新增：查看个人订单逻辑 ---
-            function showMyOrders() {
-                document.getElementById('order-modal').style.display = 'block';
-                fetch('/api/admin/orders').then(res => res.json()).then(allOrders => {
-                    // 过滤出当前登录用户的订单
-                    const myOrders = allOrders.filter(o => o.user_id === user.id).reverse();
-                    if(myOrders.length === 0) {
-                        document.getElementById('my-orders-list').innerHTML = "<p>暂无购买记录。</p>";
-                        return;
-                    }
-                    let html = '';
-                    myOrders.forEach(o => {
-                        html += `<div style="border-bottom:1px solid #eee; padding:10px 0;">
-                            <div style="font-size:12px; color:#666;">${o.time}</div>
-                            <div style="font-weight:bold; color:var(--red);">支出: ${o.total.toFixed(2)} FELI</div>
-                            <div style="font-size:12px; color:#333;">品项: ${o.items.map(i => i.name).join(', ')}</div>
-                        </div>`;
-                    });
-                    document.getElementById('my-orders-list').innerHTML = html;
-                });
+          function showMyOrders() {
+    document.getElementById('order-modal').style.display = 'block';
+    
+    // 1. 先抓取所有商品数据，建立一个“图片查找表”
+    fetch('/api/products').then(res => res.json()).then(products => {
+        const imgMap = {};
+        products.forEach(p => {
+            // 用中文名或英文名作为 Key 存储图片
+            imgMap[p.name_zh] = p.image;
+            imgMap[p.name_en] = p.image;
+        });
+
+        // 2. 抓取订单数据
+        fetch('/api/admin/orders').then(res => res.json()).then(allOrders => {
+            const myOrders = allOrders.filter(o => o.user_id === user.id).reverse();
+            if(myOrders.length === 0) {
+                document.getElementById('my-orders-list').innerHTML = "<p style='text-align:center;color:#999;'>暂无购买记录。</p>";
+                return;
             }
+
+            let html = '';
+            myOrders.forEach((o, idx) => {
+                // 订单头部
+                html += `
+                <div style="margin-bottom:25px; border:2px solid #1a2a6c; border-radius:10px; overflow:hidden;">
+                    <div style="background:#1a2a6c; color:white; padding:8px 12px; display:flex; justify-content:space-between;">
+                        <span>单号: ${o.time.replace(/[- :]/g,'')}</span>
+                        <span>${o.time}</span>
+                    </div>
+                    <div style="padding:10px; background:#fff;">
+                        <table style="width:100%; border-collapse:collapse; color:#333;">
+                            <tr style="border-bottom:1px solid #eee; font-size:12px; color:#666;">
+                                <th style="text-align:left; padding:5px;"># 品项名称</th>
+                                <th style="text-align:right; padding:5px;">金额</th>
+                            </tr>`;
+
+                // 订单明细：竖着排 + 带图
+                o.items.forEach((item, i) => {
+                    const itemImg = imgMap[item.name] || 'https://via.placeholder.com/40';
+                    html += `
+                    <tr style="border-bottom:1px dashed #eee;">
+                        <td style="padding:8px 5px; display:flex; align-items:center;">
+                            <span style="margin-right:8px; color:#999; font-size:12px;">${i+1}.</span>
+                            <img src="${itemImg}" style="width:35px; height:35px; object-fit:contain; margin-right:10px; border:1px solid #eee; border-radius:4px;">
+                            <div style="font-size:13px; line-height:1.2;">${item.name}</div>
+                        </td>
+                        <td style="text-align:right; padding:8px 5px; font-weight:bold; color:#555;">${item.price.toFixed(2)}</td>
+                    </tr>`;
+                });
+
+                // 订单总计
+                html += `
+                        </table>
+                        <div style="text-align:right; padding:10px 5px; background:#f9f9f9; border-top:1px solid #eee;">
+                            <span style="font-size:14px;">总计: </span>
+                            <span style="font-size:18px; color:var(--red); font-weight:bold;">${o.total.toFixed(2)} FELI</span>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('my-orders-list').innerHTML = html;
+        });
+    });
+}
 
             function closeModal() { document.getElementById('order-modal').style.display='none'; }
         </script>
