@@ -7,48 +7,47 @@ import os
 
 app = FastAPI()
 
-# --- 1. 文件存储路径 ---
-# 在 Vercel 上，/tmp 是唯一可写目录，但重启会丢。
-# 建议本地开发时用以下路径，部署后考虑接入数据库。
-DATA_DIR = os.path.join(os.getcwd(), "data")
-if not os.path.exists(DATA_DIR):
-    os.makedirs(DATA_DIR)
-
-SAILORS_FILE = os.path.join(os.getcwd(), "sailors.json")
-ORDERS_FILE = os.path.join(os.getcwd(), "orders.json")
-
-# --- 2. 数据模型 ---
+# --- 1. 数据模型 ---
 class Sailor(BaseModel):
     id: str
     name: str
     role: str
     balance: float = 5000.0
 
-class Order(BaseModel):
-    order_id: str
+class PurchaseRequest(BaseModel):
     sailor_id: str
     items: list
     total_price: float
-    timestamp: str
 
-# --- 3. 初始化/读取数据 ---
-def load_data(file_path, default):
-    if os.path.exists(file_path):
-        with open(file_path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return default
+# --- 2. 内存数据库 (初始数据) ---
+# 提醒：在 Vercel 环境下，重启后数据会恢复为此初始状态
+sailors_db = {
+    "001": {"id": "001", "name": "CAPT XI JUNQI", "balance": 8888.0, "role": "Master"},
+    "002": {"id": "002", "name": "FAN JINZHAO", "balance": 5000.0, "role": "C/O"},
+}
+orders_db = []
 
-def save_data(file_path, data):
-    with open(file_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=4, ensure_ascii=False)
+# --- 3. 存储保护逻辑 (防止 Vercel 500 错误) ---
+def safe_save():
+    """尝试持久化数据，若在只读环境则优雅跳过"""
+    try:
+        # 仅在本地开发环境尝试写入，云端失败不报错
+        with open("sailors_local.json", "w", encoding="utf-8") as f:
+            json.dump(sailors_db, f, indent=4, ensure_ascii=False)
+    except:
+        pass
 
-# 初始加载
-sailors_db = load_data(SAILORS_FILE, {
-    "001": {"id": "001", "name": "CAPT", "balance": 8888.0, "role": "Master"}
-})
-orders_db = load_data(ORDERS_FILE, [])
+# --- 4. 货单读取 ---
+def load_real_products():
+    path = os.path.join(os.getcwd(), "products.json")
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except: pass
+    return [{"name_en": "No Data", "name_zh": "未找到货单", "price": 0, "image": ""}]
 
-# --- 4. 页面路由 ---
+# --- 5. 页面路由 ---
 @app.get("/", response_class=HTMLResponse)
 def read_root():
     return """
@@ -57,121 +56,104 @@ def read_root():
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>M/T FELI 船员系统</title>
+        <title>🚢 M/T FELI 管理系统</title>
         <style>
-            :root { --navy: #001f3f; --gold: #ffd700; --white: #ffffff; }
+            :root { --navy: #001f3f; --gold: #ffd700; --red: #ff4d4f; }
             body { font-family: sans-serif; background: var(--navy); color: white; margin:0; padding:10px; }
-            .card { background: white; color: #333; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
-            .btn { cursor: pointer; border: none; padding: 10px; border-radius: 5px; font-weight: bold; }
-            .btn-buy { background: #ff4d4f; color: white; }
-            .btn-cart { background: #ffa940; color: white; margin-top:5px; }
+            .card { background: white; color: #333; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+            #login-screen { position: fixed; top:0; left:0; width:100%; height:100%; background: var(--navy); z-index:100; display:flex; align-items:center; justify-content:center; flex-direction:column; }
             .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
             .p-card { background: white; color: #333; padding: 10px; border-radius: 8px; text-align:center; }
             .p-card img { width: 80px; height: 80px; object-fit: contain; }
-            #login-screen { position: fixed; top:0; left:0; width:100%; height:100%; background: var(--navy); z-index:100; display: flex; align-items:center; justify-content:center; flex-direction:column; }
-            .cart-panel { position: fixed; bottom: 0; left:0; width:100%; background: #eee; color:#333; padding:15px; display:none; border-radius: 20px 20px 0 0; }
+            .cart-panel { position: fixed; bottom: 0; left:0; width:100%; background: #f1f1f1; color:#333; padding:15px; display:none; border-radius: 20px 20px 0 0; box-shadow: 0 -5px 15px rgba(0,0,0,0.3); }
+            .btn { border:none; padding:10px; border-radius:5px; cursor:pointer; font-weight:bold; width:100%; }
         </style>
     </head>
     <body>
         <div id="login-screen">
-            <h2>🚢 M/T FELI 身份验证</h2>
-            <input type="text" id="login-id" placeholder="请输入船员编号 (如 001)" style="padding:10px; border-radius:5px; border:none; width:250px;">
-            <button class="btn" onclick="login()" style="margin-top:10px; width:250px; background:var(--gold);">登录</button>
+            <h2 style="color:var(--gold)">🚢 M/T FELI 强攻号</h2>
+            <input type="text" id="login-id" placeholder="输入编号 (如 001)" style="padding:12px; width:200px; border-radius:5px; border:none;">
+            <button onclick="login()" style="margin-top:10px; width:224px; padding:10px; background:var(--gold); border:none; border-radius:5px; cursor:pointer;">登 录</button>
         </div>
 
-        <div class="container">
-            <div class="card" id="user-info">
-                <h3 id="user-display">欢迎登录...</h3>
-                <p>账户余额: <span id="user-balance" style="color:red; font-weight:bold;">0</span> FELI</p>
-                <button onclick="logout()" style="background:#999; color:white; border:none; padding:5px; border-radius:3px;">切换账号</button>
+        <div id="main-content" style="display:none;">
+            <div class="card">
+                <h3 id="u-name">欢迎</h3>
+                <p>余额: <span id="u-balance" style="color:red; font-weight:bold;">0</span> FELI</p>
+                <button onclick="location.reload()" style="width:80px; font-size:12px;">切换账号</button>
             </div>
 
             <div class="products-grid" id="products-grid"></div>
         </div>
 
         <div id="cart-panel" class="cart-panel">
-            <h4>🛒 待结算清单</h4>
-            <div id="cart-items"></div>
-            <div style="margin-top:10px; font-weight:bold;">总计: <span id="cart-total">0</span> FELI</div>
-            <button class="btn btn-buy" onclick="checkout()" style="width:100%; margin-top:10px;">生成账单并支付</button>
+            <h4 style="margin-top:0;">🛒 购物车</h4>
+            <div id="cart-items" style="max-height:100px; overflow-y:auto; font-size:13px;"></div>
+            <div style="margin:10px 0; font-weight:bold; border-top:1px solid #ccc; padding-top:5px;">总计: <span id="cart-total">0</span> FELI</div>
+            <button onclick="checkout()" style="background:var(--red); color:white;" class="btn">生成账单并支付</button>
         </div>
 
         <script>
-            let currentUser = null;
+            let user = null;
             let cart = [];
 
             function login() {
                 const id = document.getElementById('login-id').value;
                 fetch('/api/sailors').then(res => res.json()).then(data => {
-                    if (data[id]) {
-                        currentUser = data[id];
-                        document.getElementById('login-screen').style.display = 'none';
-                        updateUI();
-                    } else { alert('编号不存在！'); }
+                    if(data[id]) {
+                        user = data[id];
+                        document.getElementById('login-screen').style.display='none';
+                        document.getElementById('main-content').style.display='block';
+                        document.getElementById('u-name').innerText = `⚓ ${user.role}: ${user.name}`;
+                        document.getElementById('u-balance').innerText = user.balance;
+                        loadProducts();
+                    } else { alert('编号识别失败！'); }
                 });
-            }
-
-            function logout() { location.reload(); }
-
-            function updateUI() {
-                document.getElementById('user-display').innerText = `⚓ ${currentUser.role}: ${currentUser.name}`;
-                document.getElementById('user-balance').innerText = currentUser.balance;
-                loadProducts();
             }
 
             function loadProducts() {
                 fetch('/api/products').then(res => res.json()).then(data => {
                     let html = '';
                     data.forEach(item => {
-                        html += `
-                        <div class="p-card">
-                            <img src="${item.image}">
-                            <div style="font-size:11px; height:30px; overflow:hidden;">${item.name_zh || item.name_en}</div>
-                            <div style="color:orange; font-weight:bold;">${item.price} FELI</div>
-                            <button class="btn btn-cart" onclick="addToCart('${item.name_zh}', ${item.price})">加入购物车</button>
+                        html += `<div class="p-card">
+                            <img src="${item.image}" onerror="this.src='https://via.placeholder.com/80'">
+                            <div style="font-size:11px; height:28px; overflow:hidden;">${item.name_zh || item.name_en}</div>
+                            <div style="color:var(--red); font-weight:bold; margin:5px 0;">${item.price} FELI</div>
+                            <button onclick="addToCart('${item.name_zh || item.name_en}', ${item.price})" style="background:orange; color:white; border:none; padding:5px; border-radius:3px; cursor:pointer; width:100%;">加入购物车</button>
                         </div>`;
                     });
                     document.getElementById('products-grid').innerHTML = html;
                 });
             }
 
-            function addToCart(name, price) {
-                cart.push({name, price});
+            function addToCart(n, p) {
+                cart.push({name:n, price:p});
                 renderCart();
             }
 
             function renderCart() {
                 const panel = document.getElementById('cart-panel');
-                if(cart.length === 0) { panel.style.display = 'none'; return; }
-                panel.style.display = 'block';
-                let total = 0;
-                let html = cart.map((item, index) => {
-                    total += item.price;
-                    return `<div>${item.name} - ${item.price} <small onclick="cart.splice(${index},1);renderCart()" style="color:red; cursor:pointer;">[删]</small></div>`;
-                }).join('');
-                document.getElementById('cart-items').innerHTML = html;
+                if(cart.length === 0) { panel.style.display='none'; return; }
+                panel.style.display='block';
+                let total = cart.reduce((sum, item) => sum + item.price, 0);
+                document.getElementById('cart-items').innerHTML = cart.map((it, idx) => `<div>${it.name} - ${it.price} <span onclick="cart.splice(${idx},1);renderCart()" style="color:red;">[×]</span></div>`).join('');
                 document.getElementById('cart-total').innerText = total.toFixed(2);
             }
 
             function checkout() {
                 const total = parseFloat(document.getElementById('cart-total').innerText);
-                if(currentUser.balance < total) return alert('余额不足！');
-
+                if(user.balance < total) return alert('余额不足！');
                 fetch('/api/checkout', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({
-                        sailor_id: currentUser.id,
-                        items: cart,
-                        total_price: total
-                    })
+                    body: JSON.stringify({ sailor_id: user.id, items: cart, total_price: total })
                 }).then(res => res.json()).then(data => {
                     alert(data.message);
                     if(data.success) {
-                        currentUser.balance = data.new_balance;
+                        user.balance = data.new_balance;
                         cart = [];
                         renderCart();
-                        updateUI();
+                        document.getElementById('u-balance').innerText = user.balance;
                     }
                 });
             }
@@ -180,49 +162,42 @@ def read_root():
     </html>
     """
 
-# --- 5. 核心 API 接口 ---
+# --- 6. API 接口 ---
 
 @app.get("/api/sailors")
 def get_sailors():
     return sailors_db
 
+@app.get("/api/products")
+def get_products():
+    return load_real_products()
+
 @app.post("/api/checkout")
-def checkout(data: dict):
-    s_id = data['sailor_id']
-    if s_id not in sailors_db: return {"success": False, "message": "身份失效"}
+def checkout(req: PurchaseRequest):
+    if req.sailor_id not in sailors_db:
+        return {"success": False, "message": "账户异常"}
     
-    sailor = sailors_db[s_id]
-    total = data['total_price']
-    
-    if sailor['balance'] >= total:
-        # 1. 扣费
-        sailor['balance'] = round(sailor['balance'] - total, 2)
-        # 2. 生成账单
+    sailor = sailors_db[req.sailor_id]
+    if sailor["balance"] >= req.total_price:
+        sailor["balance"] = round(sailor["balance"] - req.total_price, 2)
+        
+        # 记录账单（存入内存日志）
         order = {
-            "order_id": datetime.now().strftime("%Y%m%d%H%M%S"),
-            "sailor_id": s_id,
-            "name": sailor['name'],
-            "items": data['items'],
-            "total_price": total,
-            "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "user": sailor["name"],
+            "items": req.items,
+            "total": req.total_price
         }
         orders_db.append(order)
-        # 3. 持久化 (保存到文件)
-        save_data(SAILORS_FILE, sailors_db)
-        save_data(ORDERS_FILE, orders_db)
+        print(f"💰 账单生成: {order}") # 在 Vercel Logs 中可以查看
         
-        return {"success": True, "message": "账单已生成并支付成功", "new_balance": sailor['balance']}
+        # 尝试保存，失败也不影响当前运行
+        safe_save()
+        
+        return {"success": True, "message": "支付成功，账单已存入系统", "new_balance": sailor["balance"]}
     return {"success": False, "message": "余额不足"}
 
 @app.get("/api/admin/orders")
 def view_orders():
-    # 王船长，这是你的秘密通道：访问 /api/admin/orders 查看谁下了单
+    """王船长查看账单的后台接口"""
     return orders_db
-
-@app.get("/api/products")
-def get_products():
-    # 这里引用你爬虫生成的 products.json
-    if os.path.exists("products.json"):
-        with open("products.json", "r", encoding="utf-8") as f:
-            return json.load(f)
-    return []
