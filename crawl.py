@@ -15,28 +15,26 @@ from googletrans import Translator
 translator = Translator(service_urls=['translate.google.com', 'translate.google.com.hk'])
 
 def safe_translate(en_name):
-    """鲁棒翻译逻辑"""
+    """鲁棒翻译逻辑，应对 CelcomDigi 网络波动"""
     if not en_name: return ""
     try:
         res = translator.translate(en_name, dest='zh-cn').text
         return res
     except Exception as e:
-        print(f"  ⚠️ 翻译略有延迟: {e}")
+        print(f"  ⚠️ 翻译延迟: {e}")
         return en_name
 
 def feli_unlimited_scan():
-    print("🚢 M/T FELI 动力全开：基于 CelcomDigi 不限量网络执行扫描...")
+    print("🚢 M/T FELI 动力全开：基于 CelcomDigi 不限量网络执行逐级深潜扫描...")
     
     chrome_options = Options()
-    chrome_options.add_argument("--headless") # 依然建议开启，除非你想看弹窗
+    chrome_options.add_argument("--headless")
     chrome_options.add_argument("--disable-gpu")
-    # ✅ 删除了禁用图片的参数，现在全量加载页面元素
     chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
     
     driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=chrome_options)
     stealth(driver, languages=["en-US", "en"], vendor="Google Inc.", platform="Win32")
 
-    # 目标航道
     target_categories = [
         "https://www.lotuss.com.my/en/category/chilled-frozen",
         "https://www.lotuss.com.my/en/category/beverages",
@@ -53,59 +51,73 @@ def feli_unlimited_scan():
             print(f"\n📍 正在横扫航道: [{cat_name}]")
             driver.get(url)
             
-            # 显式等待
-            wait = WebDriverWait(driver, 20)
+            # --- 强化：等待初始货架加载 ---
+            wait = WebDriverWait(driver, 25)
             try:
-                wait.until(EC.presence_of_element_located((By.CLASS_NAME, "product-grid-item")))
+                # 优先寻找商品容器
+                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "div.product-grid-item")))
+                print("✅ 货架已进入雷达视距，开始逐级深潜...")
             except:
-                print("⏳ 页面响应中，准备执行深度滚动...")
+                print("⏳ 信号加载中，准备强制执行深潜以激活页面...")
 
-            # 既然流量不限量，我们滚得深一点，抓得更多
-            for i in range(12): # 增加到 12 次滚动，货架更长
+            # --- 逐级深潜逻辑：一级一级增加 ---
+            total_levels = 12
+            for i in range(1, total_levels + 1):
                 driver.execute_script("window.scrollBy(0, 1000);")
-                time.sleep(1.5) # 缩短等待时间，全速前进
-                if i % 4 == 0:
-                    print(f"📡 已潜行至第 {i} 深度...")
+                # 给予 CelcomDigi 足够的响应时间（2秒）
+                time.sleep(2) 
+                print(f"📡 正在下潜... 进度: [深度 {i} / {total_levels}]")
 
+            # 触底后稍作停留，确保最后加载的内容稳定
+            time.sleep(3)
+
+            # --- 多重选择器捕获，防止 0 件货物情况 ---
             items = driver.find_elements(By.CSS_SELECTOR, "div.product-grid-item")
-            print(f"✅ 发现 {len(items)} 件货物，开始双语录入...")
+            if not items:
+                # 备用选择器：如果 Lotus's 稍微变动了类名
+                items = driver.find_elements(By.CSS_SELECTOR, "[data-testid='product-grid-item']")
+
+            print(f"📊 报告船长：航道 [{cat_name}] 成功锁定 {len(items)} 件目标。")
 
             for item in items:
                 try:
+                    # 抓取英文名
                     name_en = item.find_element(By.ID, "product-title").text.strip()
                     if name_en in seen_names: continue
 
+                    # 抓取价格
                     price_el = item.find_element(By.CSS_SELECTOR, "span.sc-ehIJor")
                     price_val = float(price_el.text.strip())
 
-                    # 抓取图片链接
+                    # 抓取图片
                     img_el = item.find_element(By.TAG_NAME, "img")
                     img_url = img_el.get_attribute("src")
 
-                    # 执行翻译
+                    # 执行双语翻译
                     name_zh = safe_translate(name_en)
 
                     all_products.append({
-                        "id": 6000 + len(all_products),
+                        "id": 7000 + len(all_products),
                         "name_en": name_en,
                         "name_zh": name_zh,
                         "price": price_val,
                         "image": img_url
                     })
                     seen_names.add(name_en)
-                    print(f"📦 [已入库] {name_zh}")
+                    print(f"📦 [录入] {name_zh}")
                 except:
                     continue
 
     finally:
         driver.quit()
 
-    # 最终账本存盘
+    # 结算存盘
     output_path = 'products.json'
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(all_products, f, indent=4, ensure_ascii=False)
     
-    print(f"\n📦 【大捷！】共计 {len(all_products)} 件带图双语商品已上架。")
+    print(f"\n📦 【大获全胜】本次航行共采集 {len(all_products)} 件带图双语货品！")
+    print(f"📍 坐标：D:\\FlutterProjects\\feli_market\\products.json")
 
 if __name__ == "__main__":
     feli_unlimited_scan()

@@ -1,0 +1,3 @@
+git add .
+git commit -m "Double-language catalog update"
+git push
