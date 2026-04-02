@@ -23,6 +23,7 @@ class PurchaseRequest(BaseModel):
 sailors_db = {
     "001": {"id": "001", "name": "CAPT", "balance": 8888.0, "role": "Master"},
     "002": {"id": "002", "name": "FAN JINZHAO", "balance": 5000.0, "role": "C/O"},
+    "003": {"id": "002", "name": "LIU ZHIWEI", "balance": 5000.0, "role": "2/O"},
 }
 orders_db = [] # 存储所有账单
 
