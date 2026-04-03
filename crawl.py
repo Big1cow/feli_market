@@ -1,123 +1,129 @@
 import json
 import time
+import os
 import re
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
-from selenium_stealth import stealth
 from googletrans import Translator
 
-# 初始化翻译官
-translator = Translator(service_urls=['translate.google.com', 'translate.google.com.hk'])
+# --- 路径配置 ---
+OUTPUT_DIR = r"D:\FlutterProjects\feli_market"
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, "live_cargo.json")
 
-def safe_translate(en_name):
-    """鲁棒翻译逻辑，应对 CelcomDigi 网络波动"""
-    if not en_name: return ""
-    try:
-        res = translator.translate(en_name, dest='zh-cn').text
-        return res
-    except Exception as e:
-        print(f"  ⚠️ 翻译延迟: {e}")
-        return en_name
-
-def feli_unlimited_scan():
-    print("🚢 M/T FELI 动力全开：基于 CelcomDigi 不限量网络执行逐级深潜扫描...")
-    
+def get_forced_browser():
+    print("🛰️ 正在校准雷达（初始化浏览器）...")
     chrome_options = Options()
-    chrome_options.add_argument("--headless")
-    chrome_options.add_argument("--disable-gpu")
+    chrome_options.add_argument("--start-maximized")
+    chrome_options.add_argument("--remote-allow-origins=*")
     chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
-    
-    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=chrome_options)
-    stealth(driver, languages=["en-US", "en"], vendor="Google Inc.", platform="Win32")
-
-    target_categories = [
-        "https://www.lotuss.com.my/en/category/chilled-frozen",
-        "https://www.lotuss.com.my/en/category/beverages",
-        "https://www.lotuss.com.my/en/category/biscuits-snacks-confectionery",
-        "https://www.lotuss.com.my/en/category/grocery-food-cupboard"
-    ]
-    
-    all_products = []
-    seen_names = set()
+    chrome_options.add_experimental_option('useAutomationExtension', False)
 
     try:
-        for url in target_categories:
-            cat_name = url.split('/')[-1]
-            print(f"\n📍 正在横扫航道: [{cat_name}]")
-            driver.get(url)
+        service = Service(ChromeDriverManager().install())
+        driver = webdriver.Chrome(service=service, options=chrome_options)
+        print("✅ 浏览器已成功弹窗！") 
+        return driver
+    except Exception as e:
+        print(f"❌ 启动失败：{e}")
+        return None
+
+def live_monitoring():
+    print("\n🚀 M/T FELI 实时哨兵 V12.2：数据续航模式")
+    print("-" * 50)
+    
+    # --- 【新增：加载旧账本逻辑】 ---
+    master_data = []
+    seen_names = set()
+    
+    if os.path.exists(OUTPUT_FILE):
+        try:
+            with open(OUTPUT_FILE, 'r', encoding='utf-8') as f:
+                master_data = json.load(f)
+                # 将已有的英文名放入去重集合，防止重复爬取
+                seen_names = {item['name_en'] for item in master_data}
+            print(f"📂 成功对接旧账本，当前货舱已有 {len(master_data)} 件货物。")
+        except Exception as e:
+            print(f"⚠️ 旧账本读取异常: {e}，将从零开始记录。")
+    else:
+        print("📝 未发现旧账本，将开启新货运清单。")
+
+    print("-" * 50)
+    print("👨‍✈️ 船长，请在弹出的 Chrome 窗口中操作：")
+    print("1. 手动登录 Shopee/Lazada。")
+    print("2. 正常滚动浏览商品。")
+    print("3. 新抓取的商品会自动排在旧数据后面。")
+    
+    driver = get_forced_browser()
+    if not driver: return
+
+    translator = Translator()
+
+    try:
+        driver.get("https://www.google.com")
+        
+        while True:
+            time.sleep(4)
+            current_url = driver.current_url
+            source_tag = "Market"
+            if "shopee" in current_url: source_tag = "Shopee"
+            elif "lotuss" in current_url: source_tag = "Lotus"
+            elif "lazada" in current_url: source_tag = "Lazada"
+
+            items = driver.find_elements(By.XPATH, "//div[@data-sqe='item'] | //div[contains(@class, 'product')] | //li[contains(@class, 'product')] | //div[@data-testid='product-grid-item']")
             
-            # --- 强化：等待初始货架加载 ---
-            wait = WebDriverWait(driver, 25)
-            try:
-                # 优先寻找商品容器
-                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "div.product-grid-item")))
-                print("✅ 货架已进入雷达视距，开始逐级深潜...")
-            except:
-                print("⏳ 信号加载中，准备强制执行深潜以激活页面...")
-
-            # --- 逐级深潜逻辑：一级一级增加 ---
-            total_levels = 12
-            for i in range(1, total_levels + 1):
-                driver.execute_script("window.scrollBy(0, 1000);")
-                # 给予 CelcomDigi 足够的响应时间（2秒）
-                time.sleep(2) 
-                print(f"📡 正在下潜... 进度: [深度 {i} / {total_levels}]")
-
-            # 触底后稍作停留，确保最后加载的内容稳定
-            time.sleep(3)
-
-            # --- 多重选择器捕获，防止 0 件货物情况 ---
-            items = driver.find_elements(By.CSS_SELECTOR, "div.product-grid-item")
-            if not items:
-                # 备用选择器：如果 Lotus's 稍微变动了类名
-                items = driver.find_elements(By.CSS_SELECTOR, "[data-testid='product-grid-item']")
-
-            print(f"📊 报告船长：航道 [{cat_name}] 成功锁定 {len(items)} 件目标。")
-
+            new_count = 0
             for item in items:
                 try:
-                    # 抓取英文名
-                    name_en = item.find_element(By.ID, "product-title").text.strip()
+                    raw_text = item.text
+                    if not raw_text or "RM" not in raw_text: continue
+
+                    price_match = re.search(r'RM\s?(\d+\.\d{2})', raw_text)
+                    if not price_match: continue
+                    price_val = price_match.group(1)
+
+                    lines = [l.strip() for l in raw_text.split('\n') if len(l.strip()) > 5]
+                    name_en = lines[0] if lines else "Unknown Item"
+
+                    # --- 【去重检查：已经存在的不再处理】 ---
                     if name_en in seen_names: continue
 
-                    # 抓取价格
-                    price_el = item.find_element(By.CSS_SELECTOR, "span.sc-ehIJor")
-                    price_val = float(price_el.text.strip())
+                    try:
+                        name_zh = translator.translate(name_en[:40], dest='zh-cn').text
+                    except:
+                        name_zh = name_en
 
-                    # 抓取图片
-                    img_el = item.find_element(By.TAG_NAME, "img")
-                    img_url = img_el.get_attribute("src")
-
-                    # 执行双语翻译
-                    name_zh = safe_translate(name_en)
-
-                    all_products.append({
-                        "id": 7000 + len(all_products),
+                    cargo = {
+                        "id": int(time.time() * 1000) + len(master_data), # 确保 ID 唯一性
+                        "source": source_tag,
                         "name_en": name_en,
                         "name_zh": name_zh,
                         "price": price_val,
-                        "image": img_url
-                    })
+                        "time": time.strftime("%H:%M:%S")
+                    }
+                    
+                    master_data.append(cargo)
                     seen_names.add(name_en)
-                    print(f"📦 [录入] {name_zh}")
+                    new_count += 1
+                    print(f"📦 [新增入库] {source_tag} | {name_zh} | RM {price_val}")
+
                 except:
                     continue
 
+            # --- 【保存：覆盖式存盘，内容上已累加】 ---
+            if new_count > 0:
+                if not os.path.exists(OUTPUT_DIR): os.makedirs(OUTPUT_DIR)
+                # 使用 w 模式写入包含旧数据的新列表，保证 JSON 格式正确
+                with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
+                    json.dump(master_data, f, indent=4, ensure_ascii=False)
+
+    except KeyboardInterrupt:
+        print("\n⚓ 停止记录。")
     finally:
         driver.quit()
-
-    # 结算存盘
-    output_path = 'products.json'
-    with open(output_path, 'w', encoding='utf-8') as f:
-        json.dump(all_products, f, indent=4, ensure_ascii=False)
-    
-    print(f"\n📦 【大获全胜】本次航行共采集 {len(all_products)} 件带图双语货品！")
-    print(f"📍 坐标：D:\\FlutterProjects\\feli_market\\products.json")
+        print(f"🏁 任务总结：本次新增 {new_count} 件，总库存 {len(master_data)} 件。")
 
 if __name__ == "__main__":
-    feli_unlimited_scan()
+    live_monitoring()

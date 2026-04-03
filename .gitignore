@@ -1,4 +1,16 @@
-﻿__pycache__/
+# 屏蔽浏览器缓存目录
+chrome_bot_profile/
+chrome_debug_profile/
+
+# 屏蔽 Python 缓存
+__pycache__/
 *.pyc
-.venv/
-.vscode/
+
+# 屏蔽 Flutter 编译文件
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# 屏蔽数据文件
+live_cargo.json

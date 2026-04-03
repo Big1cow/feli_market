@@ -185,20 +185,30 @@ def crew_interface():
 
             function filterByCat(c) { activeCat = c; renderCats(); renderItems(); }
 
-            function renderItems() {
-                const base = lang==='zh'?'全部':'All';
-                const filtered = (activeCat === base) ? allItems : allItems.filter(i => i.category === activeCat);
-                document.getElementById('products-container').innerHTML = filtered.map(i => {
-                    const name = lang === 'zh' ? (i.name_zh || i.name_en) : i.name_en;
-                    return `
-                    <div class="p-card">
-                        <img src="${i.image}" onerror="this.src='https://via.placeholder.com/100?text=FELI'">
-                        <div class="p-name">${name}</div>
-                        <div class="p-price">${i.price.toFixed(2)}</div>
-                        <button class="btn-buy" onclick="addToCart('${name}', ${i.price})">+ 🛒 Add</button>
-                    </div>`;
-                }).join('');
-            }
+          function renderItems() {
+    const base = lang === 'zh' ? '全部' : 'All';
+    const filtered = (activeCat === base) ? allItems : allItems.filter(i => i.category === activeCat);
+    
+    document.getElementById('products-container').innerHTML = filtered.map(i => {
+        // 1. 获取基础名称
+        const baseName = lang === 'zh' ? (i.name_zh || i.name_en) : i.name_en;
+        
+        // 2. 处理平台前缀：如果有平台字段，就加上 [平台名]
+        // 加上颜色样式，让它更醒目，方便您下单
+        const platformTag = i.platform ? `<span style="color: #007bff; font-weight: bold;">[${i.platform}]</span> ` : "";
+        
+        // 3. 组合最终显示的名称
+        const finalDisplayName = platformTag + baseName;
+
+        return `
+        <div class="p-card">
+            <img src="${i.image}" onerror="this.src='https://via.placeholder.com/100?text=FELI'">
+            <div class="p-name" style="text-align: left; font-size: 12px;">${finalDisplayName}</div>
+            <div class="p-price">${i.price.toFixed(2)}</div>
+            <button class="btn-buy" onclick="addToCart('${baseName}', ${i.price})">+ 🛒 Add</button>
+        </div>`;
+    }).join('');
+}
 
             function addToCart(name, price) {
                 cart.push({name, price});
