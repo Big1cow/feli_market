@@ -1,12 +1,9 @@
 import os
-
-@app.get("/ping")
-def ping():
-    return {"status": "ok", "supabase_key": bool(os.getenv("SUPABASE_KEY"))}
-from supabase import create_client, Client
 from fastapi import FastAPI, HTTPException, UploadFile, File, Depends, Query
 from fastapi.responses import HTMLResponse, JSONResponse, Response  # 添加 Response
 from fastapi.middleware.cors import CORSMiddleware
+
+from supabase import create_client, Client
 from pydantic import BaseModel, Field
 from datetime import datetime, timedelta, timezone
 from typing import Union, List, Optional
@@ -20,6 +17,13 @@ import json
 import requests
 import time
 from functools import lru_cache
+
+app = FastAPI()
+
+@app.get("/ping")
+def ping():
+    return {"status": "ok", "supabase_key": bool(os.getenv("SUPABASE_KEY"))}
+
 
 # --- 配置 ---
 SUPABASE_URL = os.getenv("SUPABASE_URL", "https://cppuafxxmjlefvkstrht.supabase.co")
