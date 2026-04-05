@@ -14,3 +14,5 @@ build/
 
 # 屏蔽数据文件
 live_cargo.json
+.vercel
+.env*.local
