@@ -34,7 +34,6 @@ if not SUPABASE_KEY:
     raise ValueError("❌ 环境变量 SUPABASE_KEY 未设置！")
 
 supabase_client: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
-app = FastAPI(title="M/T FELI Market API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -1671,8 +1670,6 @@ async function saveSailor() {
 </body>
 </html>"""
 
-app = FastAPI(title="M/T FELI Market API")
-app = app
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
