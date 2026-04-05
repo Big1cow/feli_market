@@ -501,8 +501,10 @@ def translate_on_demand():
 
 # --- 首页（完整前端，带稳定翻译功能）---
 @app.get("/", response_class=HTMLResponse)
-def index():
-    return """<!DOCTYPE html>
+async def read_index():
+    return HTML_CONTENT
+HTML_CONTENT = r"""
+<!DOCTYPE html>
 <html lang="zh">
 <head>
     <meta charset="UTF-8">
