@@ -592,7 +592,7 @@ HTML_CONTENT = r"""
     <button onclick="openCart()" id="footer-checkout-btn" class="bg-orange-500 text-white px-8 py-3 rounded-xl font-bold shadow">结算(<span id="cart-count">0</span>)</button>
 </div>
     <div id="login-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-[100]">
-        <div class="bg-white p-8 rounded-2xl w-80 text-center"><h2 class="text-2xl font-bold mb-6" id="login-title">船员登录</h2><input type="text" id="sailor-id" placeholder="" class="border-2 p-3 w-full mb-6 rounded-xl text-center"><button onclick="login()" id="login-btn" class="bg-blue-900 text-white w-full py-4 rounded-xl font-bold">进入商店</button><div id="login-error" class="text-red-500 text-sm mt-2"></div></div>
+        <div class="bg-white p-8 rounded-2xl w-80 text-center"><h2 class="text-2xl font-bold mb-6" id="login-title">欢迎光临，请输入您的序号</h2><input type="text" id="sailor-id" placeholder="" class="border-2 p-3 w-full mb-6 rounded-xl text-center"><button onclick="login()" id="login-btn" class="bg-blue-900 text-white w-full py-4 rounded-xl font-bold">进入商店</button><div id="login-error" class="text-red-500 text-sm mt-2"></div></div>
     </div>
     <div id="orders-modal" class="fixed inset-0 bg-black/50 z-[200] hidden" onclick="if(event.target===this) this.classList.add('hidden')"><div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-xl flex flex-col"><div class="p-4 bg-gray-800 text-white flex justify-between"><h2 id="orders-modal-title">我的订单</h2><button onclick="document.getElementById('orders-modal').classList.add('hidden')">&times;</button></div><div id="orders-list" class="flex-1 overflow-auto p-4"></div></div></div>
     <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
