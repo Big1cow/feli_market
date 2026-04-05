@@ -1674,4 +1674,5 @@ async function saveSailor() {
 app = FastAPI(title="M/T FELI Market API")
 app = app
 if __name__ == "__main__":
+    import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
