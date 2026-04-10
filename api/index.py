@@ -189,32 +189,38 @@ def api_checkout(req: PurchaseRequest):
         new_balance = round(current_balance - req.total_price, 2)
         supabase_client.table("sailors").update({"balance": new_balance}).eq("id", req.sailor_id).execute()
         
-        # 4. 更新会员等级（如有）
-        if "update_membership" in globals():
-            update_membership(req.sailor_id, req.total_price)
+        # 4. 更新会员等级
+        update_membership(req.sailor_id, req.total_price)
 
-        # --- 核心修改：处理商品明细与价格快照 ---
+        # --- 处理商品明细与价格快照 ---
         items_for_order = []
         items_with_ids = []
-        
+
         for item in req.items:
             if isinstance(item, dict):
-                # 如果前端传来的是对象（包含 id, name, price, quantity）
+                # 处理字典格式的商品（新格式）
                 p_id = item.get("id")
-                name = item.get("name_zh") or item.get("name", "未知商品")
-                # 关键：从前端获取价格，如果没有则设为0
+                name_zh = item.get("name_zh", "")
+                name_en = item.get("name_en", "")
+                name = name_zh or name_en or "未知商品"
                 price = float(item.get("price", 0))
-                # 即使前端传了quantity，为了后台tallyItems逻辑，我们这里依然展开存入列表
                 qty = int(item.get("quantity", 1))
+                
+                # 如果前端没传价格，从数据库查询
+                if price == 0 and p_id:
+                    prod_res = supabase_client.table("products").select("price").eq("id", p_id).execute()
+                    if prod_res.data:
+                        price = float(prod_res.data[0].get("price", 0))
                 
                 for _ in range(qty):
                     items_with_ids.append({
                         "id": p_id,
                         "name": name,
-                        "price": price  # <--- 将单价存入每一个条目
+                        "price": price
                     })
                     items_for_order.append(name)
-            else:
+                    
+            elif isinstance(item, str):
                 # 兼容处理：如果传来的是纯字符串（旧逻辑）
                 items_for_order.append(item)
                 # 尝试从数据库查询单价
@@ -227,6 +233,10 @@ def api_checkout(req: PurchaseRequest):
                     })
                 else:
                     items_with_ids.append({"id": None, "name": item, "price": 0})
+            else:
+                # 其他类型的兼容处理
+                items_for_order.append(str(item))
+                items_with_ids.append({"id": None, "name": str(item), "price": 0})
 
         # 东八区时间
         now_beijing = datetime.now(timezone(timedelta(hours=8)))
@@ -235,7 +245,7 @@ def api_checkout(req: PurchaseRequest):
             "sailor_id": req.sailor_id,
             "user_name": sailor.get("name", "未知"),
             "items": items_for_order,
-            "items_with_ids": items_with_ids, # 现在这里包含了 price
+            "items_with_ids": items_with_ids,
             "total_price": req.total_price,
             "created_at": now_beijing.isoformat(timespec='seconds')
         }
@@ -243,7 +253,7 @@ def api_checkout(req: PurchaseRequest):
         # 6. 插入订单表
         supabase_client.table("orders").insert(order_data).execute()
         
-        # 7. 更新销量逻辑（如已准备好数据库函数可以取消注释）
+        # 7. 更新销量（可选）
         # for item in items_with_ids:
         #     if item.get("id"):
         #         supabase_client.rpc("increment_sales", {"product_id": item["id"]}).execute()
@@ -902,10 +912,25 @@ HTML_CONTENT = r"""
     function openCart(){ document.getElementById('cart-sidebar').classList.add('open'); document.getElementById('cart-overlay').classList.add('open'); renderCartSidebar(); }
     function closeCart(){ document.getElementById('cart-sidebar').classList.remove('open'); document.getElementById('cart-overlay').classList.remove('open'); }
     async function checkoutFromCart() {
-        if(!currentSailor || cart.length===0) return alert(i18n[lang].cart_empty);
-        const total = cart.reduce((s,i)=>s + i.price*(i.quantity||1),0);
-        const items = cart.map(i=>({id:i.id, name: i.name_zh||i.name_en}));
-        const res = await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sailor_id:currentSailor.id,items:items,total_price:total})});
+    if(!currentSailor || cart.length===0) return alert(i18n[lang].cart_empty);
+    const total = cart.reduce((s,i)=>s + i.price*(i.quantity||1),0);
+    const items = cart.map(i=>({
+        id: i.id, 
+        name_zh: i.name_zh, 
+        name_en: i.name_en, 
+        price: i.price,
+        quantity: i.quantity
+    }));
+    try {
+        const res = await fetch('/api/checkout', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                sailor_id: currentSailor.id,
+                items: items,
+                total_price: total
+            })
+        });
         const data = await res.json();
         if(res.ok){
             alert('购买成功！');
@@ -915,8 +940,13 @@ HTML_CONTENT = r"""
             renderCartSidebar();
             updateUserUI();
             closeCart();
-        } else alert('失败: '+data.detail);
+        } else {
+            alert('失败: ' + data.detail);
+        }
+    } catch(e) {
+        alert('请求失败: ' + e.message);
     }
+}
 
     // ========== 其他功能 ==========
     async function login() {
