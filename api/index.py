@@ -978,91 +978,86 @@ HTML_CONTENT = r"""
         document.getElementById('user-info').innerHTML = `${currentSailor.name} | RM ${currentSailor.balance} | ${currentSailor.membership_level||'普通'} | 积分:${currentSailor.points||0}`;
     }
 
-    async function showOrders() {
-        const modal = document.getElementById('orders-modal');
-        const list = document.getElementById('orders-list');
-        const title = document.getElementById('orders-modal-title');
-        
-        const lang = document.getElementById('lang-sel').value;
-        title.innerText = i18n[lang].orders_modal_title;
-        modal.classList.remove('hidden');
-        list.innerHTML = '<div class="p-10 text-center text-blue-500 animate-pulse">⚓ 正在同步航行账单...</div>';
+    aasync function showOrders() {
+    const modal = document.getElementById('orders-modal');
+    const list = document.getElementById('orders-list');
+    const title = document.getElementById('orders-modal-title');
+    
+    const lang = document.getElementById('lang-sel').value;
+    title.innerText = i18n[lang].orders_modal_title;
+    modal.classList.remove('hidden');
+    list.innerHTML = '<div class="p-10 text-center text-blue-500 animate-pulse">⚓ 正在同步航行账单...</div>';
 
-        // 1. 身份校验
-        if (!currentSailorId) {
-            list.innerHTML = '<div class="p-10 text-center text-red-400">请先选择您的名字</div>';
+    // 1. 身份校验
+    if (!currentSailor) {
+        list.innerHTML = '<div class="p-10 text-center text-red-400">请先选择您的名字</div>';
+        return;
+    }
+
+    try {
+        // 2. 发起请求 (增加时间戳防止缓存)
+        const res = await fetch(`/api/sailor_orders/${currentSailor.id}?t=${Date.now()}`);
+        
+        // 3. 错误拦截
+        if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(errText.includes('<!DOCTYPE') ? "服务器接口未找到 (404)" : errText);
+        }
+
+        const data = await res.json();
+
+        if (!data || data.length === 0) {
+            list.innerHTML = `<div class="py-20 text-center text-gray-400">📦<br>暂无历史订单</div>`;
             return;
         }
 
-        try {
-            // 2. 发起请求 (增加时间戳防止缓存)
-            const res = await fetch(`/api/sailor_orders/${currentSailorId}?t=${Date.now()}`);
-            
-            // 3. 错误拦截 (防止解析 HTML 错误页)
-            if (!res.ok) {
-                const errText = await res.text();
-                throw new Error(errText.includes('<!DOCTYPE') ? "服务器接口未找到 (404)" : errText);
+        // 4. 渲染卡片
+        list.innerHTML = data.map(order => {
+            const itemCounts = {};
+            const rawItems = order.items_with_ids || [];
+            let itemsArray = [];
+            try {
+                itemsArray = typeof rawItems === 'string' ? JSON.parse(rawItems) : rawItems;
+            } catch (e) {
+                console.warn("订单数据格式异常，使用空数组", order.id);
+                itemsArray = [];
             }
 
-            const data = await res.json();
+            itemsArray.forEach(item => {
+                let name = typeof item === 'object' ? (item.name || '未知') : item;
+                let price = typeof item === 'object' ? (parseFloat(item.price) || 0) : 0;
+                if (!itemCounts[name]) itemCounts[name] = { count: 0, price: price };
+                itemCounts[name].count += 1;
+            });
 
-            if (!data || data.length === 0) {
-                list.innerHTML = `<div class="py-20 text-center text-gray-400">📦<br>暂无历史订单</div>`;
-                return;
-            }
+            const itemsHtml = Object.entries(itemCounts).map(([name, info]) => `
+                <div class="flex justify-between py-1 border-b border-gray-50 last:border-0 text-sm">
+                    <span>${name} <b class="text-blue-500">x${info.count}</b></span>
+                    <span class="text-gray-400">RM ${(info.price * info.count).toFixed(2)}</span>
+                </div>
+            `).join('');
 
-            // 4. 渲染卡片
-            list.innerHTML = data.map(order => {
-                const itemCounts = {};
-                // 根据扫描结果，字段名为 items_with_ids
-                const rawItems = order.items_with_ids || [];
-let itemsArray = [];
-try {
-    itemsArray = typeof rawItems === 'string' ? JSON.parse(rawItems) : rawItems;
-} catch (e) {
-    console.warn("订单数据格式异常，使用空数组", order.id);
-    itemsArray = [];
-}
-                
-                // 解决有的数据是字符串有的数据是对象的问题
-                const itemsArray = typeof rawItems === 'string' ? JSON.parse(rawItems) : rawItems;
+            const dateStr = new Date(order.created_at).toLocaleString('zh-CN', { hour12: false });
 
-                itemsArray.forEach(item => {
-                    let name = typeof item === 'object' ? (item.name || '未知') : item;
-                    let price = typeof item === 'object' ? (parseFloat(item.price) || 0) : 0;
-                    if (!itemCounts[name]) itemCounts[name] = { count: 0, price: price };
-                    itemCounts[name].count += 1;
-                });
+            return `
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-4 overflow-hidden">
+                <div class="bg-gray-50 px-4 py-2 flex justify-between items-center text-[10px] text-gray-400 font-bold border-b">
+                    <span>${dateStr}</span>
+                    <span class="text-green-600">SUCCESS</span>
+                </div>
+                <div class="p-4">${itemsHtml}</div>
+                <div class="px-4 py-2 bg-gray-50/50 flex justify-between items-center border-t">
+                    <span class="text-xs font-bold text-gray-400">合计</span>
+                    <span class="text-lg font-black text-blue-600">RM ${parseFloat(order.total_price).toFixed(2)}</span>
+                </div>
+            </div>`;
+        }).join('');
 
-                const itemsHtml = Object.entries(itemCounts).map(([name, info]) => `
-                    <div class="flex justify-between py-1 border-b border-gray-50 last:border-0 text-sm">
-                        <span>${name} <b class="text-blue-500">x${info.count}</b></span>
-                        <span class="text-gray-400">RM ${(info.price * info.count).toFixed(2)}</span>
-                    </div>
-                `).join('');
-
-                // 转换时间 (created_at)
-                const dateStr = new Date(order.created_at).toLocaleString('zh-CN', { hour12: false });
-
-                return `
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-4 overflow-hidden">
-                    <div class="bg-gray-50 px-4 py-2 flex justify-between items-center text-[10px] text-gray-400 font-bold border-b">
-                        <span>${dateStr}</span>
-                        <span class="text-green-600">SUCCESS</span>
-                    </div>
-                    <div class="p-4">${itemsHtml}</div>
-                    <div class="px-4 py-2 bg-gray-50/50 flex justify-between items-center border-t">
-                        <span class="text-xs font-bold text-gray-400">合计</span>
-                        <span class="text-lg font-black text-blue-600">RM ${parseFloat(order.total_price).toFixed(2)}</span>
-                    </div>
-                </div>`;
-            }).join('');
-
-        } catch (e) {
-            console.error("同步失败:", e);
-            list.innerHTML = `<div class="p-10 text-center text-red-500 text-xs">同步异常: ${e.message}</div>`;
-        }
+    } catch (e) {
+        console.error("同步失败:", e);
+        list.innerHTML = `<div class="p-10 text-center text-red-500 text-xs">同步异常: ${e.message}</div>`;
     }
+}
 
     // 修改后的 changeLang：调用后端翻译接口
     async function changeLang() {
