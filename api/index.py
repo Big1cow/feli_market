@@ -598,6 +598,10 @@ HTML_CONTENT = r"""
         .view-toggle-btn.active { background: #2563eb; color: white; }
         .list-view .product-card { display: flex; flex-direction: row; align-items: center; gap: 12px; }
         .list-view .product-card img { width: 80px; height: 80px; }
+        #orders-list {
+    background-color: #f8fafc;
+    padding: 16px;
+}
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen pb-24 transition-colors">
@@ -731,6 +735,7 @@ HTML_CONTENT = r"""
     let searchHistory = JSON.parse(localStorage.getItem('search_history') || '[]');
     let hotSearches = [];
     let productsCache = null, cacheTime = 0;
+    let productsImageMap = {};   // 用于存储商品ID到图片URL的映射
     let searchTimeout;
     let sailorsData = {};
 
@@ -849,14 +854,21 @@ HTML_CONTENT = r"""
 
     // ========== 购物车相关 ==========
     function addToCart(id) {
-        const p = allProducts.find(x => x.id == id);
-        if (!p) return;
-        const existing = cart.find(i => i.id == id);
-        if (existing) existing.quantity++;
-        else cart.push({id: p.id, name_zh: p.name_zh, name_en: p.name_en, price: p.price, image: p.image, quantity: 1});
-        updateCartUI();
-        renderCartSidebar();
-    }
+    const p = allProducts.find(x => x.id == id);
+    if (!p) return;
+    const existing = cart.find(i => i.id == id);
+    if (existing) existing.quantity++;
+    else cart.push({
+        id: p.id, 
+        name_zh: p.name_zh, 
+        name_en: p.name_en, 
+        price: p.price, 
+        image: p.image,   // 确保有这一行
+        quantity: 1
+    });
+    updateCartUI();
+    renderCartSidebar();
+}
 
     function updateCartUI() {
     const total = cart.reduce((s,i) => s + i.price * (i.quantity||1), 0);
@@ -873,39 +885,47 @@ HTML_CONTENT = r"""
    function renderCartSidebar() {
     const container = document.getElementById('cart-items-list');
     if (cart.length === 0) {
-        container.innerHTML = `<div class="text-center text-gray-400 py-8">${i18n[lang].cart_empty}</div>`;
+        container.innerHTML = `<div class="flex flex-col items-center justify-center h-64 text-gray-400">
+            <span class="text-5xl mb-3">🛒</span>
+            <span>${i18n[lang].cart_empty}</span>
+        </div>`;
         document.getElementById('cart-total-sidebar').innerText = '0.00';
         document.getElementById('cart-total-sidebar-rmb').innerText = '0.00';
         document.getElementById('cart-count-sidebar').innerText = '0';
         return;
     }
+
     container.innerHTML = cart.map((item, idx) => {
         const itemPriceRmb = (item.price * 1.75).toFixed(2);
         const subtotal = (item.quantity || 1) * item.price;
         const subtotalRmb = (subtotal * 1.75).toFixed(2);
         return `
-            <div class="cart-item flex gap-3 py-3 border-b">
-                <img src="${item.image}" class="w-16 h-16 object-contain">
+            <div class="flex gap-4 py-4 border-b border-gray-100 hover:bg-gray-50 rounded-lg px-2 transition">
+                <img src="${item.image || 'https://via.placeholder.com/60?text=🍕'}" class="w-16 h-16 rounded-xl object-cover bg-gray-100" onerror="this.src='https://via.placeholder.com/60?text=🍕'">
                 <div class="flex-1">
-                    <div class="text-sm font-bold">${lang === 'zh' ? (item.name_zh || item.name_en) : (item.name_en || item.name_zh)}</div>
-                    <div class="text-orange-600">RM ${item.price.toFixed(2)} <span class="text-gray-500 text-xs">(≈ ¥${itemPriceRmb})</span></div>
-                    <div class="flex items-center gap-2 mt-1">
-                        <button onclick="updateQuantity(${idx}, -1)" class="w-6 h-6 bg-gray-200 rounded">-</button>
-                        <span>${item.quantity || 1}</span>
-                        <button onclick="updateQuantity(${idx}, 1)" class="w-6 h-6 bg-gray-200 rounded">+</button>
-                        <span class="ml-2 text-xs">小计: RM ${subtotal.toFixed(2)} <span class="text-gray-500">(≈ ¥${subtotalRmb})</span></span>
+                    <div class="font-medium text-gray-800 text-sm leading-tight">${lang === 'zh' ? (item.name_zh || item.name_en) : (item.name_en || item.name_zh)}</div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span class="text-orange-600 font-bold">RM ${item.price.toFixed(2)}</span>
+                        <span class="text-gray-400 text-xs">≈ ¥${itemPriceRmb}</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateQuantity(${idx}, -1)" class="w-7 h-7 bg-gray-100 rounded-full text-gray-600 hover:bg-gray-200 text-lg leading-6">−</button>
+                            <span class="w-6 text-center font-medium">${item.quantity || 1}</span>
+                            <button onclick="updateQuantity(${idx}, 1)" class="w-7 h-7 bg-gray-100 rounded-full text-gray-600 hover:bg-gray-200 text-lg leading-6">+</button>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">RM ${subtotal.toFixed(2)}</span>
                     </div>
                 </div>
-                <button onclick="removeFromCart(${idx})" class="text-red-500">删除</button>
+                <button onclick="removeFromCart(${idx})" class="text-red-400 hover:text-red-600 p-1">🗑️</button>
             </div>
         `;
     }).join('');
+
     const total = cart.reduce((s, i) => s + i.price * (i.quantity || 1), 0);
     const totalRmb = (total * 1.75).toFixed(2);
     document.getElementById('cart-total-sidebar').innerText = total.toFixed(2);
-    if (document.getElementById('cart-total-sidebar-rmb')) {
-        document.getElementById('cart-total-sidebar-rmb').innerText = totalRmb;
-    }
+    document.getElementById('cart-total-sidebar-rmb').innerText = totalRmb;
     document.getElementById('cart-count-sidebar').innerText = cart.reduce((s, i) => s + (i.quantity || 1), 0);
 }
 
@@ -988,73 +1008,120 @@ HTML_CONTENT = r"""
     modal.classList.remove('hidden');
     list.innerHTML = '<div class="p-10 text-center text-blue-500 animate-pulse">⚓ 正在同步航行账单...</div>';
 
-    // 1. 身份校验
     if (!currentSailor) {
         list.innerHTML = '<div class="p-10 text-center text-red-400">请先选择您的名字</div>';
         return;
     }
 
     try {
-        // 2. 发起请求
         const res = await fetch(`/api/sailor_orders/${currentSailor.id}?t=${Date.now()}`);
-        
-        if (!res.ok) {
-            const errText = await res.text();
-            throw new Error(errText.includes('<!DOCTYPE') ? "服务器接口未找到 (404)" : errText);
-        }
+        if (!res.ok) throw new Error('订单加载失败');
+        const orders = await res.json();
 
-        const data = await res.json();
-
-        if (!data || data.length === 0) {
+        if (!orders || orders.length === 0) {
             list.innerHTML = `<div class="py-20 text-center text-gray-400">📦<br>暂无历史订单</div>`;
             return;
         }
 
-        // 3. 渲染订单
-        list.innerHTML = data.map(order => {
-            const itemCounts = {};
+        // 等待商品图片映射加载（用于显示图片）
+        await loadProductsImageMapIfNeeded();
+
+        list.innerHTML = orders.map(order => {
+            // 汇总商品数量与价格
             const rawItems = order.items_with_ids || [];
             let itemsArray = [];
             try {
                 itemsArray = typeof rawItems === 'string' ? JSON.parse(rawItems) : rawItems;
             } catch (e) {
-                console.warn("订单数据格式异常", order.id);
                 itemsArray = [];
             }
 
+            const itemCounts = {};
             itemsArray.forEach(item => {
-                let name = typeof item === 'object' ? (item.name || '未知') : item;
-                let price = typeof item === 'object' ? (parseFloat(item.price) || 0) : 0;
-                if (!itemCounts[name]) itemCounts[name] = { count: 0, price: price };
-                itemCounts[name].count += 1;
+                const id = item.id;
+                const name = item.name || '未知商品';
+                const price = parseFloat(item.price) || 0;
+                const img = productsImageMap[id] || 'https://via.placeholder.com/40?text=🍕';
+                if (!itemCounts[id]) {
+                    itemCounts[id] = { name, price, count: 0, img };
+                }
+                itemCounts[id].count += 1;
             });
 
-            const itemsHtml = Object.entries(itemCounts).map(([name, info]) => `
-                <div class="flex justify-between py-1 border-b border-gray-50 last:border-0 text-sm">
-                    <span>${name} <b class="text-blue-500">x${info.count}</b></span>
-                    <span class="text-gray-400">RM ${(info.price * info.count).toFixed(2)}</span>
-                </div>
-            `).join('');
+            const itemsHtml = Object.entries(itemCounts).map(([id, info]) => {
+                const subtotal = (info.price * info.count).toFixed(2);
+                return `
+                    <div class="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                        <div class="flex items-center gap-3">
+                            <img src="${info.img}" class="w-10 h-10 rounded-lg object-cover bg-gray-100" onerror="this.src='https://via.placeholder.com/40?text=🍕'">
+                            <div>
+                                <div class="font-medium text-gray-800">${info.name}</div>
+                                <div class="text-xs text-gray-500">单价 RM ${info.price.toFixed(2)}</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-blue-600">x${info.count}</div>
+                            <div class="text-sm text-gray-600">RM ${subtotal}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
             const dateStr = new Date(order.created_at).toLocaleString('zh-CN', { hour12: false });
 
             return `
-            <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-4 overflow-hidden">
-                <div class="bg-gray-50 px-4 py-2 flex justify-between items-center text-[10px] text-gray-400 font-bold border-b">
-                    <span>${dateStr}</span>
-                    <span class="text-green-600">SUCCESS</span>
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 mb-5 overflow-hidden transition hover:shadow-md">
+                <!-- 订单头部 -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 px-5 py-3 flex justify-between items-center border-b border-gray-200">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-gray-500 font-semibold">下单时间</div>
+                        <div class="text-sm font-medium text-gray-700">${dateStr}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-green-100 text-green-700 text-[10px] px-3 py-1 rounded-full font-bold flex items-center gap-1">
+                            ✅ 已完成
+                        </span>
+                    </div>
                 </div>
-                <div class="p-4">${itemsHtml}</div>
-                <div class="px-4 py-2 bg-gray-50/50 flex justify-between items-center border-t">
-                    <span class="text-xs font-bold text-gray-400">合计</span>
-                    <span class="text-lg font-black text-blue-600">RM ${parseFloat(order.total_price).toFixed(2)}</span>
+                
+                <!-- 商品明细 -->
+                <div class="p-5 bg-white">
+                    <div class="mb-3 text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                        <span>🛍️ 购买商品</span>
+                        <span class="bg-gray-200 h-px flex-1"></span>
+                    </div>
+                    ${itemsHtml}
                 </div>
-            </div>`;
+                
+                <!-- 总计 -->
+                <div class="px-5 py-4 bg-gray-50 flex justify-between items-center border-t border-gray-200">
+                    <span class="text-sm font-bold text-gray-500">订单总额</span>
+                    <span class="text-2xl font-black text-orange-600">RM ${parseFloat(order.total_price).toFixed(2)}</span>
+                </div>
+            </div>
+            `;
         }).join('');
 
     } catch (e) {
         console.error("同步失败:", e);
         list.innerHTML = `<div class="p-10 text-center text-red-500 text-xs">同步异常: ${e.message}</div>`;
+    }
+}
+
+// 辅助函数：加载商品图片映射（用于订单内显示图片）
+async function loadProductsImageMapIfNeeded() {
+    if (Object.keys(productsImageMap).length > 0) return;
+    try {
+        const res = await fetch('/api/products');
+        const products = await res.json();
+        productsImageMap = {};
+        products.forEach(p => {
+            if (p.id && p.image) {
+                productsImageMap[p.id] = p.image;
+            }
+        });
+    } catch (e) {
+        console.warn('加载商品图片映射失败', e);
     }
 }
 
