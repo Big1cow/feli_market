@@ -166,62 +166,82 @@ def get_sailor_orders(sailor_id: str):
 @app.post("/api/checkout")
 def api_checkout(req: PurchaseRequest):
     try:
+        # 1. 验证船员是否存在
         res = supabase_client.table("sailors").select("*").eq("id", req.sailor_id).execute()
         if not res.data:
             raise HTTPException(status_code=404, detail="船员不存在")
         sailor = res.data[0]
-        current_balance = float(sailor["balance"])
+        
+        # 2. 验证余额
+        current_balance = float(sailor.get("balance", 0))
         if current_balance < req.total_price:
             raise HTTPException(status_code=400, detail=f"余额不足。当前余额: RM {current_balance:.2f}")
+        
+        # 3. 扣款
         new_balance = round(current_balance - req.total_price, 2)
         supabase_client.table("sailors").update({"balance": new_balance}).eq("id", req.sailor_id).execute()
-        update_membership(req.sailor_id, req.total_price)
+        
+        # 4. 更新会员等级（如有）
+        if "update_membership" in globals():
+            update_membership(req.sailor_id, req.total_price)
 
+        # --- 核心修改：处理商品明细与价格快照 ---
         items_for_order = []
         items_with_ids = []
         
-        # 统计数量逻辑
-        from collections import Counter
-        # 假设 req.items 传入的是带有 id 的对象列表
-        item_counts = {}
-        for item in req.items:
-            item_id = item.get("id") if isinstance(item, dict) else None
-            if item_id:
-                item_counts[item_id] = item_counts.get(item_id, 0) + 1
-
         for item in req.items:
             if isinstance(item, dict):
-                # 包含数量的信息存入 items_for_order
-                name = item.get("name", "")
-                qty = item.get("quantity", 1) # 获取前端传来的数量
-                items_for_order.append(f"{name} x{qty}")
-                items_with_ids.append({"id": item.get("id"), "name": name, "quantity": qty})
+                # 如果前端传来的是对象（包含 id, name, price, quantity）
+                p_id = item.get("id")
+                name = item.get("name_zh") or item.get("name", "未知商品")
+                # 关键：从前端获取价格，如果没有则设为0
+                price = float(item.get("price", 0))
+                # 即使前端传了quantity，为了后台tallyItems逻辑，我们这里依然展开存入列表
+                qty = int(item.get("quantity", 1))
+                
+                for _ in range(qty):
+                    items_with_ids.append({
+                        "id": p_id,
+                        "name": name,
+                        "price": price  # <--- 将单价存入每一个条目
+                    })
+                    items_for_order.append(name)
             else:
+                # 兼容处理：如果传来的是纯字符串（旧逻辑）
                 items_for_order.append(item)
-                product = supabase_client.table("products").select("id").eq("name_zh", item).execute()
-                if product.data:
-                    items_with_ids.append({"id": product.data[0]["id"], "name": item})
+                # 尝试从数据库查询单价
+                p_res = supabase_client.table("products").select("id", "price").eq("name_zh", item).execute()
+                if p_res.data:
+                    items_with_ids.append({
+                        "id": p_res.data[0]["id"],
+                        "name": item,
+                        "price": float(p_res.data[0].get("price", 0))
+                    })
                 else:
-                    items_with_ids.append({"id": None, "name": item})
+                    items_with_ids.append({"id": None, "name": item, "price": 0})
 
         # 东八区时间
-        now_beijing = datetime.now(BEIJING_TZ)
+        now_beijing = datetime.now(timezone(timedelta(hours=8)))
+        
         order_data = {
             "sailor_id": req.sailor_id,
-            "user_name": sailor["name"],
+            "user_name": sailor.get("name", "未知"),
             "items": items_for_order,
-            "items_with_ids": items_with_ids,
+            "items_with_ids": items_with_ids, # 现在这里包含了 price
             "total_price": req.total_price,
             "created_at": now_beijing.isoformat(timespec='seconds')
         }
+        
+        # 6. 插入订单表
         supabase_client.table("orders").insert(order_data).execute()
         
-        # 暂时禁用销量更新（避免类型错误，如需启用请确保 products.id 为 bigint）
+        # 7. 更新销量逻辑（如已准备好数据库函数可以取消注释）
         # for item in items_with_ids:
-        #     if item["id"]:
+        #     if item.get("id"):
         #         supabase_client.rpc("increment_sales", {"product_id": item["id"]}).execute()
                 
         return {"success": True, "new_balance": new_balance, "message": "购买成功！"}
+
     except HTTPException:
         raise
     except Exception as e:
