@@ -978,7 +978,7 @@ HTML_CONTENT = r"""
         document.getElementById('user-info').innerHTML = `${currentSailor.name} | RM ${currentSailor.balance} | ${currentSailor.membership_level||'普通'} | 积分:${currentSailor.points||0}`;
     }
 
-    aasync function showOrders() {
+    async function showOrders() {
     const modal = document.getElementById('orders-modal');
     const list = document.getElementById('orders-list');
     const title = document.getElementById('orders-modal-title');
@@ -995,10 +995,9 @@ HTML_CONTENT = r"""
     }
 
     try {
-        // 2. 发起请求 (增加时间戳防止缓存)
+        // 2. 发起请求
         const res = await fetch(`/api/sailor_orders/${currentSailor.id}?t=${Date.now()}`);
         
-        // 3. 错误拦截
         if (!res.ok) {
             const errText = await res.text();
             throw new Error(errText.includes('<!DOCTYPE') ? "服务器接口未找到 (404)" : errText);
@@ -1011,7 +1010,7 @@ HTML_CONTENT = r"""
             return;
         }
 
-        // 4. 渲染卡片
+        // 3. 渲染订单
         list.innerHTML = data.map(order => {
             const itemCounts = {};
             const rawItems = order.items_with_ids || [];
@@ -1019,7 +1018,7 @@ HTML_CONTENT = r"""
             try {
                 itemsArray = typeof rawItems === 'string' ? JSON.parse(rawItems) : rawItems;
             } catch (e) {
-                console.warn("订单数据格式异常，使用空数组", order.id);
+                console.warn("订单数据格式异常", order.id);
                 itemsArray = [];
             }
 
@@ -1059,40 +1058,28 @@ HTML_CONTENT = r"""
     }
 }
 
-    // 修改后的 changeLang：调用后端翻译接口
     async function changeLang() {
-        const newLang = document.getElementById('lang-sel').value;
-        if (newLang === lang) return;
-        lang = newLang;
-        updateUILanguage();
+    const newLang = document.getElementById('lang-sel').value;
+    if (newLang === lang) return;
+    lang = newLang;
+    updateUILanguage();
 
-        if (lang === 'zh') {
-            showSkeleton(true);
-            try {
-                // 调用后端翻译接口（会自动更新数据库中的 name_zh）
-                const res = await fetch('/api/translate_on_demand', { method: 'POST' });
-                const data = await res.json();
-                if (data.products) {
-                    // 直接使用后端返回的最新商品列表
-                    allProducts = data.products;
-                    productsCache = allProducts;
-                    cacheTime = Date.now();
-                } else {
-                    await reloadProducts();
-                }
-                console.log(`翻译完成，更新了 ${data.updated || 0} 个商品`);
-            } catch (e) {
-                console.error('翻译接口调用失败', e);
-                await reloadProducts();
-            } finally {
-                showSkeleton(false);
-            }
-        } else {
-            // 英文模式直接重新渲染（商品名称使用 name_en）
-            render();
-            renderCartSidebar();
+    if (lang === 'zh') {
+        showSkeleton(true);
+        try {
+            await fetch('/api/translate_on_demand', { method: 'POST' });
+            await reloadProducts();
+        } catch (e) {
+            console.error('触发翻译任务失败', e);
+            await reloadProducts();
+        } finally {
+            showSkeleton(false);
         }
+    } else {
+        render();
+        renderCartSidebar();
     }
+}
 
     function render() {
         if (!allProducts.length) return;
