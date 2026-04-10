@@ -971,55 +971,110 @@ HTML_CONTENT = r"""
         const list = document.getElementById('orders-list');
         const title = document.getElementById('orders-modal-title');
         
-        // 界面语言适配
+        // 1. 界面语言与弹窗显示
         const lang = document.getElementById('lang-sel').value;
         title.innerText = i18n[lang].orders_modal_title;
-        
         modal.classList.remove('hidden');
-        list.innerHTML = '<div class="p-10 text-center text-blue-500 animate-pulse">正在调取您的航行账单...</div>';
+        list.innerHTML = '<div class="p-10 text-center text-blue-500 animate-pulse">正在同步航行账单...</div>';
+
+        // 2. 检查是否有船员ID
+        if (!currentSailorId) {
+            list.innerHTML = '<div class="p-10 text-center text-red-400">请先选择您的名字</div>';
+            return;
+        }
 
         try {
-            // 注意：这里使用的是你代码里的 api_get_orders 逻辑路径
+            // 3. 获取数据 - 路径必须匹配后端的 @app.get("/api/sailor_orders/{sailor_id}")
             const res = await fetch(`/api/sailor_orders/${currentSailorId}`);
+            
+            if (!res.ok) {
+                throw new Error(`服务器响应异常: ${res.status}`);
+            }
+
             const data = await res.json();
 
             if (!data || data.length === 0) {
-                list.innerHTML = `<div class="py-20 text-center text-gray-400">📦<br>暂无历史订单</div>`;
+                list.innerHTML = `
+                    <div class="py-20 text-center text-gray-400">
+                        <div class="text-5xl mb-4">📦</div>
+                        <p>暂无历史订单</p>
+                    </div>`;
                 return;
             }
 
+            // 4. 排序：最新订单排在最上面
+            data.sort((a, b) => new Date(b.created_at || b.time) - new Date(a.created_at || a.time));
+
+            // 5. 渲染美化卡片
             list.innerHTML = data.map(order => {
-                // 你代码中存储的是 items 数组
-                // 统计相同商品数量
+                // 核心逻辑：统计商品数量和价格快照
                 const itemCounts = {};
-                order.items.forEach(name => {
-                    itemCounts[name] = (itemCounts[name] || 0) + 1;
+                
+                // 优先使用 items_with_ids (包含价格信息)，如果没有则回退到 items (字符串数组)
+                const itemsArray = order.items_with_ids || order.items || [];
+                
+                itemsArray.forEach(item => {
+                    let name, price;
+                    if (typeof item === 'object' && item !== null) {
+                        name = item.name || '未知商品';
+                        price = parseFloat(item.price) || 0;
+                    } else {
+                        name = item;
+                        price = 0; // 旧数据没有单价
+                    }
+
+                    if (!itemCounts[name]) {
+                        itemCounts[name] = { count: 0, price: price };
+                    }
+                    itemCounts[name].count += 1;
                 });
 
-                const itemsDetailsHtml = Object.entries(itemCounts).map(([name, count]) => `
-                    <div class="flex justify-between text-sm py-1 border-b border-gray-50 last:border-0">
-                        <span class="text-gray-700">${name} <span class="text-blue-500 font-bold ml-1">x${count}</span></span>
+                const itemsDetailsHtml = Object.entries(itemCounts).map(([name, info]) => `
+                    <div class="flex justify-between items-center py-2 border-b border-gray-50 last:border-0">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium text-gray-800">${name}</span>
+                            ${info.price > 0 ? `<span class="text-[10px] text-gray-400 font-mono">RM ${info.price.toFixed(2)} / 件</span>` : ''}
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold text-blue-600 px-1.5 py-0.5 bg-blue-50 rounded">x${info.count}</span>
+                            <div class="text-xs text-gray-500 mt-1">RM ${(info.price * info.count).toFixed(2)}</div>
+                        </div>
                     </div>
                 `).join('');
 
                 return `
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-4 overflow-hidden">
-                    <div class="bg-gray-50 px-4 py-2 flex justify-between items-center border-b border-gray-100">
-                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-tight">Time: ${order.time}</span>
-                        <span class="bg-green-100 text-green-700 text-[10px] px-2 py-0.5 rounded-full font-bold">SUCCESS</span>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 mb-5 overflow-hidden">
+                    <div class="bg-gray-50/50 px-4 py-3 flex justify-between items-center border-b border-gray-100">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Order Time</span>
+                            <span class="text-xs text-gray-600 font-medium">${order.time || new Date(order.created_at).toLocaleString()}</span>
+                        </div>
+                        <span class="bg-green-100 text-green-700 text-[10px] px-2 py-0.5 rounded-full font-black tracking-tighter">SUCCESS</span>
                     </div>
+                    
                     <div class="p-4 bg-white">
                         ${itemsDetailsHtml}
                     </div>
-                    <div class="px-4 py-2 bg-gray-50 flex justify-between items-center border-t border-gray-100">
-                        <span class="text-xs text-gray-400 font-bold">Total Paid</span>
-                        <span class="text-lg font-black text-blue-600">RM ${parseFloat(order.total_price).toFixed(2)}</span>
+                    
+                    <div class="px-4 py-3 bg-gradient-to-r from-gray-50/50 to-white flex justify-between items-center border-t border-gray-100">
+                        <span class="text-xs font-bold text-gray-400 uppercase">Paid Amount</span>
+                        <div class="text-right">
+                            <span class="text-sm font-bold text-gray-900 mr-1">RM</span>
+                            <span class="text-xl font-black text-blue-600">${parseFloat(order.total_price || 0).toFixed(2)}</span>
+                        </div>
                     </div>
                 </div>
                 `;
             }).join('');
+
         } catch (e) {
-            list.innerHTML = `<div class="p-4 text-red-500">加载失败: ${e.message}</div>`;
+            console.error("Orders Load Error:", e);
+            list.innerHTML = `
+                <div class="py-10 text-center">
+                    <div class="text-red-500 font-bold mb-2">❌ 账单加载失败</div>
+                    <div class="text-xs text-gray-400 mb-4">${e.message}</div>
+                    <button onclick="showOrders()" class="px-6 py-2 bg-blue-500 text-white rounded-full text-xs font-bold shadow-md active:scale-95 transition-all">重新尝试</button>
+                </div>`;
         }
     }
 
