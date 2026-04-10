@@ -193,23 +193,32 @@ def api_checkout(req: PurchaseRequest):
             return JSONResponse(status_code=404, content={"detail": "船员不存在"})
         sailor = res.data[0]
 
-        # 2. 【关键修复】不从数据库重新拉取价格，强制使用数据库真实价格
+        # 2. 强制使用数据库真实价格，忽略前端传递的任何价格
         items_for_order = []
         items_detailed_to_save = []
         total_price_calculated = 0.0
 
         for item in req.items:
-            p_id = item.get("id")
+            # --- 兼容 Pydantic 对象和字典两种形式 ---
+            if hasattr(item, 'id'):
+                p_id = item.id
+                qty = item.quantity
+            elif isinstance(item, dict):
+                p_id = item.get("id")
+                qty = item.get("quantity", 1)
+            else:
+                continue   # 无法识别的类型，跳过
+
             if not p_id:
                 continue
-            # 必须从数据库获取最新价格和名称，忽略前端传的任何价格
+
+            # 必须从数据库获取最新价格和名称
             p_res = supabase_client.table("products").select("price, name_zh, name_en").eq("id", p_id).execute()
             if not p_res.data:
                 continue
             product = p_res.data[0]
             price = float(product["price"])
             name = product.get("name_zh") or product.get("name_en") or "未知商品"
-            qty = int(item.get("quantity", 1))
 
             for _ in range(qty):
                 items_for_order.append(name)
@@ -220,15 +229,18 @@ def api_checkout(req: PurchaseRequest):
                 })
             total_price_calculated += price * qty
 
-            # 更新销量（可选）
+            # 更新销量（安全写法，避免一次性长链调用出错）
             try:
-                supabase_client.table("products").update({"sales_count": supabase_client.table("products").select("sales_count").eq("id", p_id).execute().data[0].get("sales_count", 0) + qty}).eq("id", p_id).execute()
+                # 先获取当前销量
+                sales_res = supabase_client.table("products").select("sales_count").eq("id", p_id).execute()
+                if sales_res.data:
+                    current_sales = sales_res.data[0].get("sales_count", 0) or 0
+                    supabase_client.table("products").update({"sales_count": current_sales + qty}).eq("id", p_id).execute()
             except Exception:
-                pass
+                pass   # 销量更新失败不影响主流程
 
-        # 如果计算结果与前端传的总价差异过大（容忍0.01误差），可记录异常但不阻断
+        # 如果计算结果与前端传的总价差异过大（容忍0.01误差），使用后端计算值
         if abs(total_price_calculated - float(req.total_price)) > 0.01:
-            # 记录日志或直接使用计算值
             print(f"价格不一致警告: 前端 {req.total_price} vs 后端 {total_price_calculated}")
             req.total_price = total_price_calculated
 
@@ -237,7 +249,7 @@ def api_checkout(req: PurchaseRequest):
         old_total_spent = float(sailor.get("total_spent", 0) or 0)
         new_total_spent = round(old_total_spent + float(req.total_price), 2)
 
-        # 3. 【核心原子操作】更新余额时增加余额检查条件，防止并发超扣
+        # 3. 原子操作：更新余额时增加余额检查条件，防止并发超扣
         update_res = supabase_client.table("sailors").update({
             "balance": new_balance,
             "total_spent": new_total_spent
@@ -258,7 +270,7 @@ def api_checkout(req: PurchaseRequest):
         }
         order_res = supabase_client.table("orders").insert(order_data).execute()
 
-        # 5. 更新会员等级（非关键操作，可异步，这里保持同步）
+        # 5. 更新会员等级（非关键操作）
         update_membership(str(req.sailor_id), float(req.total_price))
 
         return {
