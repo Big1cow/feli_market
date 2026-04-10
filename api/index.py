@@ -69,9 +69,17 @@ class Sailor(BaseModel):
     membership_level: str = "普通"
     status: str = "active"
 
+# 定义一个子模型
+class OrderItem(BaseModel):
+    id: Optional[Union[int, str, float]] = None
+    name: Optional[str] = None
+    name_zh: Optional[str] = None
+    price: float = 0.0  # 默认值为0，但我们会从前端传
+    quantity: int = 1
+
 class PurchaseRequest(BaseModel):
     sailor_id: str
-    items: List[Union[str, dict]]
+    items: List[Union[OrderItem, str, dict]] # 允许更丰富的类型
     total_price: float
 
 class ProductCreate(BaseModel):
