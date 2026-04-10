@@ -189,24 +189,26 @@ def api_checkout(req: PurchaseRequest):
         new_balance = round(current_balance - req.total_price, 2)
         supabase_client.table("sailors").update({"balance": new_balance}).eq("id", req.sailor_id).execute()
         
-        # 4. 更新会员等级
-        update_membership(req.sailor_id, req.total_price)
+        # 4. 更新会员等级 (假设该函数已定义)
+        if 'update_membership' in globals():
+            update_membership(req.sailor_id, req.total_price)
 
-        # --- 处理商品明细与价格快照 ---
-        items_for_order = []
-        items_with_ids = []
+        # --- 5. 处理商品明细与价格快照 ---
+        items_for_order = []    # 存储简单的名字列表 (存入 items 字段)
+        items_with_ids = []     # 存储带 ID 和价格的对象列表 (存入 items_with_ids 字段)
 
         for item in req.items:
             if isinstance(item, dict):
-                # 处理字典格式的商品（新格式）
+                # 处理字典格式（新格式）
                 p_id = item.get("id")
                 name_zh = item.get("name_zh", "")
                 name_en = item.get("name_en", "")
                 name = name_zh or name_en or "未知商品"
+                # 关键：确保获取到单价 price
                 price = float(item.get("price", 0))
                 qty = int(item.get("quantity", 1))
                 
-                # 如果前端没传价格，从数据库查询
+                # 如果传来的价格为0，去数据库实时查一下
                 if price == 0 and p_id:
                     prod_res = supabase_client.table("products").select("price").eq("id", p_id).execute()
                     if prod_res.data:
@@ -216,14 +218,13 @@ def api_checkout(req: PurchaseRequest):
                     items_with_ids.append({
                         "id": p_id,
                         "name": name,
-                        "price": price
+                        "price": price  # 这里存入价格，解决“单价为0”
                     })
                     items_for_order.append(name)
                     
             elif isinstance(item, str):
-                # 兼容处理：如果传来的是纯字符串（旧逻辑）
+                # 兼容旧逻辑：如果是字符串，查库补全 ID 和价格
                 items_for_order.append(item)
-                # 尝试从数据库查询单价
                 p_res = supabase_client.table("products").select("id", "price").eq("name_zh", item).execute()
                 if p_res.data:
                     items_with_ids.append({
@@ -233,37 +234,35 @@ def api_checkout(req: PurchaseRequest):
                     })
                 else:
                     items_with_ids.append({"id": None, "name": item, "price": 0})
-            else:
-                # 其他类型的兼容处理
-                items_for_order.append(str(item))
-                items_with_ids.append({"id": None, "name": str(item), "price": 0})
 
-        # 东八区时间
-        now_beijing = datetime.now(timezone(timedelta(hours=8)))
+        # --- 6. 写入订单表 ---
+        # 获取当前北京时间
+        beijing_time = datetime.now(timezone(timedelta(hours=8)))
         
         order_data = {
-            "sailor_id": req.sailor_id,
-            "user_name": sailor.get("name", "未知"),
-            "items": items_for_order,
-            "Items_with_ids": items_with_ids, # <--- 这里的 I 改为大写
-            "total_price": req.total_price,
-            "created_at": now_beijing.isoformat(timespec='seconds')
+            "sailor_id": str(req.sailor_id),
+            "user_name": sailor.get("name", "未知船员"),
+            "items": items_for_order,                     # 对应扫描中的 items (list)
+            "items_with_ids": items_with_ids,             # 对应扫描中的 items_with_ids (list)
+            "total_price": float(req.total_price),
+            "created_at": beijing_time.isoformat()        # 对应扫描中的 created_at
         }
         
-        # 6. 插入订单表
-        supabase_client.table("orders").insert(order_data).execute()
+        # 写入 Supabase
+        order_res = supabase_client.table("orders").insert(order_data).execute()
         
-        # 7. 更新销量（可选）
-        # for item in items_with_ids:
-        #     if item.get("id"):
-        #         supabase_client.rpc("increment_sales", {"product_id": item["id"]}).execute()
-                
-        return {"success": True, "new_balance": new_balance, "message": "购买成功！"}
+        # 7. 更新商品销量 (可选)
+        # 这里建议循环 items_with_ids 去增加 products 表的 sales_count
 
-    except HTTPException:
-        raise
+        return {
+            "status": "success", 
+            "message": "支付成功", 
+            "new_balance": new_balance,
+            "order_id": order_res.data[0].get("id") if order_res.data else None
+        }
+
     except Exception as e:
-        print(f"❌ 结账错误: {e}")
+        print(f"Checkout Error: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/api/add_sailor")
@@ -969,55 +968,61 @@ HTML_CONTENT = r"""
     async function showOrders() {
         const modal = document.getElementById('orders-modal');
         const list = document.getElementById('orders-list');
+        if (!modal || !list) return;
+
         modal.classList.remove('hidden');
-        list.innerHTML = '<div class="p-10 text-center text-blue-500 animate-pulse">正在同步账单...</div>';
+        list.innerHTML = '<div class="p-10 text-center text-blue-500 animate-pulse font-bold">⚓ 正在调取航行账单...</div>';
 
         try {
             const res = await fetch(`/api/sailor_orders/${currentSailorId}`);
+            if (!res.ok) throw new Error('网络请求失败');
             const data = await res.json();
+
+            if (!data || data.length === 0) {
+                list.innerHTML = '<div class="py-20 text-center text-gray-400">暂无订单记录</div>';
+                return;
+            }
+
+            // 按时间排序
+            data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
             list.innerHTML = data.map(order => {
                 const itemCounts = {};
+                // 适配你的 Items_with_ids 结构
+                const rawItems = order.items_with_ids || order.items || [];
                 
-                // 关键修复：兼容数据库中首字母大写的 Items_with_ids
-                let rawItems = order.Items_with_ids || order.items || [];
-                
-                // 关键修复：如果数据库存的是字符串，手动转为 JSON 对象
-                if (typeof rawItems === 'string') {
-                    try {
-                        rawItems = JSON.parse(rawItems);
-                    } catch(e) { rawItems = []; }
-                }
-
                 rawItems.forEach(item => {
                     let name = (typeof item === 'object') ? (item.name || '未知') : item;
                     let price = (typeof item === 'object') ? (parseFloat(item.price) || 0) : 0;
-                    
                     if (!itemCounts[name]) itemCounts[name] = { count: 0, price: price };
                     itemCounts[name].count += 1;
                 });
 
                 const itemsHtml = Object.entries(itemCounts).map(([name, info]) => `
-                    <div class="flex justify-between py-2 border-b border-gray-50 last:border-0">
-                        <span class="text-sm">${name} <b class="text-blue-600">x${info.count}</b></span>
-                        <span class="text-xs text-gray-400">RM ${(info.price * info.count).toFixed(2)}</span>
+                    <div class="flex justify-between py-1.5 border-b border-gray-50 last:border-0 text-sm">
+                        <span class="text-gray-700">${name} <b class="text-blue-500">x${info.count}</b></span>
+                        <span class="text-gray-400 font-mono">${info.price > 0 ? 'RM ' + (info.price * info.count).toFixed(2) : '--'}</span>
                     </div>
                 `).join('');
 
+                // 转换时间格式：适配你的 created_at 字段
+                const orderTime = new Date(order.created_at).toLocaleString('zh-CN', { hour12: false });
+
                 return `
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-4 p-4">
-                    <div class="flex justify-between text-[10px] text-gray-400 mb-2 font-bold">
-                        <span>${order.time || '记录中'}</span>
-                        <span class="text-green-600">SUCCESS</span>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-4 overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-2 flex justify-between items-center border-b border-gray-100">
+                        <span class="text-[10px] font-bold text-gray-400">${orderTime}</span>
+                        <span class="text-[10px] font-black text-green-600">SUCCESS</span>
                     </div>
-                    ${itemsHtml}
-                    <div class="mt-2 pt-2 border-t border-gray-100 flex justify-between items-center">
+                    <div class="p-4">${itemsHtml}</div>
+                    <div class="px-4 py-2 bg-gray-50/50 flex justify-between items-center border-t border-gray-100">
                         <span class="text-xs font-bold text-gray-400">TOTAL</span>
                         <span class="text-lg font-black text-blue-600">RM ${parseFloat(order.total_price).toFixed(2)}</span>
                     </div>
                 </div>`;
             }).join('');
         } catch (e) {
+            console.error(e);
             list.innerHTML = `<div class="p-10 text-center text-red-500 text-xs">同步失败: ${e.message}</div>`;
         }
     }
