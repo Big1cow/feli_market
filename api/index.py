@@ -179,10 +179,23 @@ def api_checkout(req: PurchaseRequest):
 
         items_for_order = []
         items_with_ids = []
+        
+        # 统计数量逻辑
+        from collections import Counter
+        # 假设 req.items 传入的是带有 id 的对象列表
+        item_counts = {}
+        for item in req.items:
+            item_id = item.get("id") if isinstance(item, dict) else None
+            if item_id:
+                item_counts[item_id] = item_counts.get(item_id, 0) + 1
+
         for item in req.items:
             if isinstance(item, dict):
-                items_for_order.append(item.get("name", ""))
-                items_with_ids.append({"id": item.get("id"), "name": item.get("name", "")})
+                # 包含数量的信息存入 items_for_order
+                name = item.get("name", "")
+                qty = item.get("quantity", 1) # 获取前端传来的数量
+                items_for_order.append(f"{name} x{qty}")
+                items_with_ids.append({"id": item.get("id"), "name": name, "quantity": qty})
             else:
                 items_for_order.append(item)
                 product = supabase_client.table("products").select("id").eq("name_zh", item).execute()
@@ -1363,44 +1376,106 @@ def admin_panel():
 }
 
     async function loadOrders() {
+        // 确保商品图片映射表已加载
         if (Object.keys(productsImageMap).length === 0) {
             await loadProductsImageMap();
         }
+
         const sid = document.getElementById('search-sailor-id').value;
         try {
             const res = await fetch(`/api/admin/orders?admin_token=${localStorage.getItem('admin_token')}&sailor_id=${sid}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const data = await res.json();
+
             if (!data.length) {
                 document.getElementById('orders-table').innerHTML = '<div class="text-center text-gray-400 py-8">暂无订单</div>';
                 return;
             }
-            let tableHtml = `<table class="admin-table"><thead><tr><th>时间</th><th>船员</th><th>商品清单（图片·序号·ID·名称）</th><th>总额(RM)</th></tr></thead><tbody>`;
+
+            // 表头
+            let tableHtml = `<table class="admin-table w-full border-collapse">
+                <thead>
+                    <tr class="bg-gray-50">
+                        <th class="p-2 border text-left">时间</th>
+                        <th class="p-2 border text-left">船员</th>
+                        <th class="p-2 border text-left">商品明细 (名称 x 数量)</th>
+                        <th class="p-2 border text-left">总额(RM)</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
             for (const order of data) {
                 let itemsList = '';
+                
+                // --- 内部计数逻辑：将重复的商品合并并统计数量 ---
+                const tallyItems = (items, isObject) => {
+                    const counts = {};
+                    items.forEach(item => {
+                        const name = isObject ? (item.name || '未知商品') : item;
+                        const id = isObject ? (item.id || '') : '';
+                        if (!counts[name]) {
+                            counts[name] = { count: 0, id: id };
+                        }
+                        counts[name].count += 1;
+                    });
+                    return counts;
+                };
+
+                // 处理不同格式的订单数据
+                let summarized = {};
                 if (order.items_with_ids && order.items_with_ids.length) {
-                    itemsList = order.items_with_ids.map((item, idx) => {
-                        const imgUrl = productsImageMap[item.id];
-                        const imgHtml = imgUrl ? `<img src="${imgUrl}" class="w-10 h-10 object-cover rounded inline-block align-middle mr-2" onerror="this.style.display='none'">` : '';
-                        return `<div class="text-sm py-0.5 flex items-center gap-1">${imgHtml}<span>${idx+1}. 🆔 ${item.id || '?'} · ${escapeHtml(item.name)}</span></div>`;
-                    }).join('');
+                    summarized = tallyItems(order.items_with_ids, true);
                 } else if (order.items && order.items.length) {
-                    itemsList = order.items.map((name, idx) => `<div class="text-sm py-0.5">${idx+1}. 📦 ${escapeHtml(name)}</div>`).join('');
-                } else {
-                    itemsList = '<span class="text-gray-400">-</span>';
+                    summarized = tallyItems(order.items, false);
                 }
-                tableHtml += `<tr>
-                    <td class="whitespace-nowrap text-xs">${new Date(order.created_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}</td>
-                    <td><span class="font-medium">${escapeHtml(order.user_name)}</span><br><span class="text-xs text-gray-400">${order.sailor_id}</span></td>
-                    <td class="max-w-md">${itemsList}</td>
-                    <td class="font-bold text-orange-600">${parseFloat(order.total_price).toFixed(2)}</td>
+
+                // 生成商品清单 HTML
+                if (Object.keys(summarized).length > 0) {
+                    itemsList = Object.entries(summarized).map(([name, info], idx) => {
+                        const imgUrl = productsImageMap[info.id];
+                        const imgHtml = imgUrl 
+                            ? `<img src="${imgUrl}" class="w-8 h-8 object-cover rounded mr-2 inline-block border" onerror="this.style.display='none'">` 
+                            : '<span class="w-8 h-8 bg-gray-100 rounded mr-2 inline-block text-center text-xs pt-2">📦</span>';
+                        
+                        return `
+                        <div class="flex items-center justify-between py-1 border-b border-gray-50 last:border-0">
+                            <div class="flex items-center">
+                                <span class="text-gray-400 text-xs mr-2">${idx + 1}.</span>
+                                ${imgHtml}
+                                <span class="text-sm font-medium">${escapeHtml(name)}</span>
+                            </div>
+                            <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-xs font-bold">
+                                x${info.count}
+                            </span>
+                        </div>`;
+                    }).join('');
+                } else {
+                    itemsList = '<span class="text-gray-400">无商品数据</span>';
+                }
+
+                // 拼接行
+                tableHtml += `
+                <tr class="hover:bg-gray-50">
+                    <td class="p-2 border text-xs text-gray-500 whitespace-nowrap">
+                        ${new Date(order.created_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}
+                    </td>
+                    <td class="p-2 border">
+                        <div class="font-bold">${escapeHtml(order.user_name || '未知')}</div>
+                        <div class="text-xs text-gray-400">${order.sailor_id}</div>
+                    </td>
+                    <td class="p-2 border min-w-[250px]">${itemsList}</td>
+                    <td class="p-2 border">
+                        <span class="font-bold text-orange-600">RM ${parseFloat(order.total_price || 0).toFixed(2)}</span>
+                    </td>
                 </tr>`;
             }
+
             tableHtml += `</tbody></table>`;
             document.getElementById('orders-table').innerHTML = tableHtml;
+
         } catch (e) {
-            console.error('加载订单失败', e);
-            document.getElementById('orders-table').innerHTML = `<div class="text-red-500 py-8">加载失败: ${e.message}</div>`;
+            console.error('加载订单失败:', e);
+            document.getElementById('orders-table').innerHTML = `<div class="text-red-500 py-8 text-center">加载失败: ${e.message}</div>`;
         }
     }
 
