@@ -967,12 +967,61 @@ HTML_CONTENT = r"""
     }
 
     async function showOrders() {
-    if(!currentSailor) return;
-    const res = await fetch(`/api/sailor_orders/${currentSailor.id}`);
-    const data = await res.json();
-    document.getElementById('orders-list').innerHTML = data.map(o => `<div class="bg-white p-2 rounded mb-2">${o.time}<br>${o.items.join(', ')}<br>RM ${o.total_price}</div>`).join('');
-    document.getElementById('orders-modal').classList.remove('hidden');
-}
+        const modal = document.getElementById('orders-modal');
+        const list = document.getElementById('orders-list');
+        const title = document.getElementById('orders-modal-title');
+        
+        // 界面语言适配
+        const lang = document.getElementById('lang-sel').value;
+        title.innerText = i18n[lang].orders_modal_title;
+        
+        modal.classList.remove('hidden');
+        list.innerHTML = '<div class="p-10 text-center text-blue-500 animate-pulse">正在调取您的航行账单...</div>';
+
+        try {
+            // 注意：这里使用的是你代码里的 api_get_orders 逻辑路径
+            const res = await fetch(`/api/sailor_orders/${currentSailorId}`);
+            const data = await res.json();
+
+            if (!data || data.length === 0) {
+                list.innerHTML = `<div class="py-20 text-center text-gray-400">📦<br>暂无历史订单</div>`;
+                return;
+            }
+
+            list.innerHTML = data.map(order => {
+                // 你代码中存储的是 items 数组
+                // 统计相同商品数量
+                const itemCounts = {};
+                order.items.forEach(name => {
+                    itemCounts[name] = (itemCounts[name] || 0) + 1;
+                });
+
+                const itemsDetailsHtml = Object.entries(itemCounts).map(([name, count]) => `
+                    <div class="flex justify-between text-sm py-1 border-b border-gray-50 last:border-0">
+                        <span class="text-gray-700">${name} <span class="text-blue-500 font-bold ml-1">x${count}</span></span>
+                    </div>
+                `).join('');
+
+                return `
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-4 overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-2 flex justify-between items-center border-b border-gray-100">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-tight">Time: ${order.time}</span>
+                        <span class="bg-green-100 text-green-700 text-[10px] px-2 py-0.5 rounded-full font-bold">SUCCESS</span>
+                    </div>
+                    <div class="p-4 bg-white">
+                        ${itemsDetailsHtml}
+                    </div>
+                    <div class="px-4 py-2 bg-gray-50 flex justify-between items-center border-t border-gray-100">
+                        <span class="text-xs text-gray-400 font-bold">Total Paid</span>
+                        <span class="text-lg font-black text-blue-600">RM ${parseFloat(order.total_price).toFixed(2)}</span>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        } catch (e) {
+            list.innerHTML = `<div class="p-4 text-red-500">加载失败: ${e.message}</div>`;
+        }
+    }
 
     // 修改后的 changeLang：调用后端翻译接口
     async function changeLang() {
