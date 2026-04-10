@@ -17,6 +17,7 @@ import json
 import requests
 import time
 from functools import lru_cache
+from fastapi import FastAPI, HTTPException, UploadFile, File, Depends, Query, Request
 
 app = FastAPI()
 
@@ -186,88 +187,91 @@ def get_sailor_orders(sailor_id: str):
 @app.post("/api/checkout")
 def api_checkout(req: PurchaseRequest):
     try:
-        # 1. 验证船员是否存在 (sailors.id 是 text 类型)
+        # 1. 验证船员是否存在
         res = supabase_client.table("sailors").select("*").eq("id", str(req.sailor_id)).execute()
         if not res.data:
             return JSONResponse(status_code=404, content={"detail": "船员不存在"})
         sailor = res.data[0]
-        
-        # 2. 验证余额 (balance 是 numeric)
-        current_balance = float(sailor.get("balance", 0) or 0)
-        if current_balance < req.total_price:
-            return JSONResponse(status_code=400, content={"detail": f"余额不足。当前余额: RM {current_balance:.2f}"})
-        
-        # 3. 计算扣款并准备更新
-        new_balance = round(current_balance - float(req.total_price), 2)
-        old_total_spent = float(sailor.get("total_spent", 0) or 0)
-        new_total_spent = round(old_total_spent + float(req.total_price), 2)
 
-        # 4. 执行船员表更新
-        supabase_client.table("sailors").update({
-            "balance": new_balance,
-            "total_spent": new_total_spent
-        }).eq("id", str(req.sailor_id)).execute()
-
-        # --- 5. 核心：处理商品明细与价格快照 (对应 orders 表的 items 和 items_with_ids 字段) ---
-        items_for_order = []          # 对应 items 字段 (单纯的名称列表)
-        items_detailed_to_save = []   # 对应 items_with_ids 字段 (包含 ID、名称、单价的对象)
+        # 2. 【关键修复】不从数据库重新拉取价格，强制使用数据库真实价格
+        items_for_order = []
+        items_detailed_to_save = []
+        total_price_calculated = 0.0
 
         for item in req.items:
             p_id = item.get("id")
-            name = item.get("name_zh") or item.get("name") or "未知商品"
-            price = float(item.get("price", 0))
+            if not p_id:
+                continue
+            # 必须从数据库获取最新价格和名称，忽略前端传的任何价格
+            p_res = supabase_client.table("products").select("price, name_zh, name_en").eq("id", p_id).execute()
+            if not p_res.data:
+                continue
+            product = p_res.data[0]
+            price = float(product["price"])
+            name = product.get("name_zh") or product.get("name_en") or "未知商品"
             qty = int(item.get("quantity", 1))
 
-            # 如果前端没传价格，尝试从 products 表补全价格
-            if price == 0 and p_id:
-                p_res = supabase_client.table("products").select("price").eq("id", p_id).execute()
-                if p_res.data:
-                    price = float(p_res.data[0].get("price", 0))
-
-            # 填充数据
             for _ in range(qty):
                 items_for_order.append(name)
                 items_detailed_to_save.append({
                     "id": p_id,
                     "name": name,
-                    "price": price  # <--- 关键修复：确保存入了价格快照
+                    "price": price
                 })
-            
-            # 6. 更新销量 (可选功能)
-            if p_id:
-                try:
-                    # 获取当前销量并累加
-                    p_curr = supabase_client.table("products").select("sales_count").eq("id", p_id).execute()
-                    if p_curr.data:
-                        old_sales = p_curr.data[0].get("sales_count", 0) or 0
-                        supabase_client.table("products").update({"sales_count": old_sales + qty}).eq("id", p_id).execute()
-                except Exception: pass
+            total_price_calculated += price * qty
 
-        # --- 7. 写入订单表 (字段名严格匹配你的清单) ---
+            # 更新销量（可选）
+            try:
+                supabase_client.table("products").update({"sales_count": supabase_client.table("products").select("sales_count").eq("id", p_id).execute().data[0].get("sales_count", 0) + qty}).eq("id", p_id).execute()
+            except Exception:
+                pass
+
+        # 如果计算结果与前端传的总价差异过大（容忍0.01误差），可记录异常但不阻断
+        if abs(total_price_calculated - float(req.total_price)) > 0.01:
+            # 记录日志或直接使用计算值
+            print(f"价格不一致警告: 前端 {req.total_price} vs 后端 {total_price_calculated}")
+            req.total_price = total_price_calculated
+
+        current_balance = float(sailor.get("balance", 0) or 0)
+        new_balance = round(current_balance - float(req.total_price), 2)
+        old_total_spent = float(sailor.get("total_spent", 0) or 0)
+        new_total_spent = round(old_total_spent + float(req.total_price), 2)
+
+        # 3. 【核心原子操作】更新余额时增加余额检查条件，防止并发超扣
+        update_res = supabase_client.table("sailors").update({
+            "balance": new_balance,
+            "total_spent": new_total_spent
+        }).eq("id", str(req.sailor_id)).gte("balance", float(req.total_price)).execute()
+
+        if not update_res.data:
+            return JSONResponse(status_code=400, content={"detail": "余额不足或系统繁忙，请稍后重试"})
+
+        # 4. 插入订单（此时余额已成功扣减）
         beijing_time = datetime.now(timezone(timedelta(hours=8)))
-        
         order_data = {
             "sailor_id": str(req.sailor_id),
             "user_name": sailor.get("name", "未知船员"),
-            "items": items_for_order,               # 写入名称列表
-            "items_with_ids": items_detailed_to_save, # 写入包含 ID 和价格的 JSONB 数组
+            "items": items_for_order,
+            "items_with_ids": items_detailed_to_save,
             "total_price": float(req.total_price),
             "created_at": beijing_time.isoformat()
         }
-        
         order_res = supabase_client.table("orders").insert(order_data).execute()
-        
+
+        # 5. 更新会员等级（非关键操作，可异步，这里保持同步）
+        update_membership(str(req.sailor_id), float(req.total_price))
+
         return {
-            "status": "success", 
+            "status": "success",
             "new_balance": new_balance,
             "order_id": order_res.data[0].get("id") if order_res.data else None
         }
 
     except Exception as e:
         import traceback
-        traceback.print_exc() # 后台打印错误日志
+        traceback.print_exc()
         return JSONResponse(
-            status_code=500, 
+            status_code=500,
             content={"status": "error", "detail": f"系统错误: {str(e)}"}
         )
 
@@ -302,7 +306,7 @@ async def upload_avatar(sailor_id: str, file: UploadFile = File(...)):
 
 # --- 管理员 API ---
 @app.post("/api/admin/login")
-def admin_login(creds: AdminLogin):
+def admin_login(creds: AdminLogin, request: Request):   # 添加 Request 依赖
     res = supabase_client.table("admin_users").select("*").eq("username", creds.username).execute()
     if not res.data:
         raise HTTPException(status_code=401, detail="用户名或密码错误")
@@ -310,15 +314,18 @@ def admin_login(creds: AdminLogin):
     if not bcrypt.checkpw(creds.password.encode(), admin["password_hash"].encode()):
         raise HTTPException(status_code=401, detail="用户名或密码错误")
     token = create_admin_token(creds.username)
-    
+
     now_beijing = datetime.now(BEIJING_TZ)
+    client_ip = request.headers.get("X-Forwarded-For", request.client.host).split(",")[0].strip()
+
     supabase_client.table("system_logs").insert({
         "admin_id": admin["id"],
         "action": "login",
-        "details": {"ip": "client"},
+        "details": {},   # 可以为空或放额外信息
+        "ip_address": client_ip,
         "created_at": now_beijing.isoformat(timespec='seconds')
     }).execute()
-    
+
     return {"token": token, "username": creds.username}
 
 def get_current_admin(token: str = Query(None, alias="admin_token")):
@@ -1009,6 +1016,13 @@ HTML_CONTENT = r"""
                 const itemCounts = {};
                 // 根据扫描结果，字段名为 items_with_ids
                 const rawItems = order.items_with_ids || [];
+let itemsArray = [];
+try {
+    itemsArray = typeof rawItems === 'string' ? JSON.parse(rawItems) : rawItems;
+} catch (e) {
+    console.warn("订单数据格式异常，使用空数组", order.id);
+    itemsArray = [];
+}
                 
                 // 解决有的数据是字符串有的数据是对象的问题
                 const itemsArray = typeof rawItems === 'string' ? JSON.parse(rawItems) : rawItems;
