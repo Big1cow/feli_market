@@ -166,28 +166,46 @@ def api_get_sailors():
 @app.get("/api/sailor_orders/{sailor_id}")
 def get_sailor_orders(sailor_id: str):
     try:
+        # 直接查出所有字段，不要手动组装列表，防止漏掉 items_with_ids
         res = supabase_client.table("orders").select("*").eq("sailor_id", sailor_id).order("created_at", desc=True).execute()
-        return [{"time": o["created_at"].replace("T", " ")[:19], "items": o["items"], "total_price": o["total_price"]} for o in (res.data or [])]
+        
+        # 为了兼容你前端显示的 time 格式，我们只做一个字段映射
+        output = []
+        for o in (res.data or []):
+            output.append({
+                "time": o["created_at"].replace("T", " ")[:19] if o.get("created_at") else "N/A",
+                "items": o.get("items", []),
+                "items_with_ids": o.get("items_with_ids", []), # <--- 关键：必须把这个传给前端
+                "total_price": o.get("total_price", 0)
+            })
+        return output
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        print(f"Error fetching orders: {e}")
+        return JSONResponse(status_code=500, content={"error": str(e)})
 
 @app.post("/api/checkout")
 def api_checkout(req: PurchaseRequest):
     try:
-        # 1. 验证船员是否存在
-        res = supabase_client.table("sailors").select("*").eq("id", req.sailor_id).execute()
+        # 1. 验证船员是否存在 (sailors 表 id 为 text 类型)
+        res = supabase_client.table("sailors").select("*").eq("id", str(req.sailor_id)).execute()
         if not res.data:
             return JSONResponse(status_code=404, content={"detail": "船员不存在"})
         sailor = res.data[0]
         
-        # 2. 验证余额
-        current_balance = float(sailor.get("balance", 0))
+        # 2. 验证余额 (balance 字段为 numeric)
+        current_balance = float(sailor.get("balance", 0) or 0)
         if current_balance < req.total_price:
             return JSONResponse(status_code=400, content={"detail": f"余额不足。当前余额: RM {current_balance:.2f}"})
         
-        # 3. 扣款
-        new_balance = round(current_balance - req.total_price, 2)
-        supabase_client.table("sailors").update({"balance": new_balance}).eq("id", req.sailor_id).execute()
+        # 3. 扣款并更新 (更新 balance 和可能需要的 total_spent)
+        new_balance = round(current_balance - float(req.total_price), 2)
+        old_total_spent = float(sailor.get("total_spent", 0) or 0)
+        new_total_spent = round(old_total_spent + float(req.total_price), 2)
+        
+        supabase_client.table("sailors").update({
+            "balance": new_balance,
+            "total_spent": new_total_spent
+        }).eq("id", str(req.sailor_id)).execute()
         
         # 4. 更新会员等级
         if 'update_membership' in globals():
@@ -197,8 +215,9 @@ def api_checkout(req: PurchaseRequest):
                 print(f"会员等级更新失败(非致命): {e}")
 
         # --- 5. 处理商品明细与价格快照 ---
-        items_for_order = []    # 存储简单的名字列表
-        items_with_ids = []     # 存储带 ID 和单价的详细列表
+        # 这里的变量名统一为 items_with_ids_to_save
+        items_for_order = []          # 对应 orders 表中的 items (jsonb, 存储名字列表)
+        items_with_ids_to_save = []   # 对应 orders 表中的 items_with_ids (jsonb, 存储详情对象)
 
         for item in req.items:
             p_id = None
@@ -207,39 +226,36 @@ def api_checkout(req: PurchaseRequest):
             qty = 1
 
             if isinstance(item, dict):
-                # 处理字典格式
                 p_id = item.get("id")
                 name = item.get("name_zh") or item.get("name_en") or item.get("name", "未知商品")
                 price = float(item.get("price", 0))
                 qty = int(item.get("quantity", 1))
                 
-                # 补全价格（如果前端传来的是0）
+                # 补全价格 (从 products 表获取，id 字段为 bigint)
                 if price == 0 and p_id:
                     prod_res = supabase_client.table("products").select("price").eq("id", p_id).execute()
                     if prod_res.data:
                         price = float(prod_res.data[0].get("price", 0))
             
             elif isinstance(item, str):
-                # 兼容字符串格式
                 name = item
                 p_res = supabase_client.table("products").select("id", "price").eq("name_zh", item).execute()
                 if p_res.data:
                     p_id = p_res.data[0]["id"]
                     price = float(p_res.data[0].get("price", 0))
 
-            # 填充列表并处理销量累计
+            # 填充列表
             for _ in range(qty):
                 items_for_order.append(name)
-                items_with_ids.append({
+                items_with_ids_to_save.append({
                     "id": p_id,
                     "name": name,
-                    "price": price  # 核心修复：存入当前单价
+                    "price": price  # 确保价格被快照记录
                 })
             
-            # 6. 更新商品销量 (实现你代码中的可选功能)
+            # 6. 更新商品销量 (products 表 sales_count 为 integer)
             if p_id:
                 try:
-                    # 使用 rpc 或先查后改，这里采用先查后改的通用逻辑
                     curr_prod = supabase_client.table("products").select("sales_count").eq("id", p_id).execute()
                     if curr_prod.data:
                         old_sales = curr_prod.data[0].get("sales_count", 0) or 0
@@ -247,14 +263,16 @@ def api_checkout(req: PurchaseRequest):
                 except Exception as e:
                     print(f"销量更新失败: {e}")
 
-        # --- 7. 写入订单表 ---
+        # --- 7. 写入订单表 (严格对应列清单) ---
+        # 字段名：id(uuid,自动), sailor_id(text), items(jsonb), total_price(numeric), 
+        # created_at(timestamptz), user_name(text), items_with_ids(jsonb)
         beijing_time = datetime.now(timezone(timedelta(hours=8)))
         
         order_data = {
             "sailor_id": str(req.sailor_id),
             "user_name": sailor.get("name", "未知船员"),
             "items": items_for_order,
-            "items_with_ids": items_with_ids,
+            "items_with_ids": items_with_ids_to_save,
             "total_price": float(req.total_price),
             "created_at": beijing_time.isoformat()
         }
@@ -265,13 +283,12 @@ def api_checkout(req: PurchaseRequest):
             "status": "success", 
             "message": "支付成功", 
             "new_balance": new_balance,
-            "order_id": order_res.data[0].get("id") if order_res.data else None
+            "order_id": order_res.data[0].get("id") if (order_res.data and len(order_res.data) > 0) else None
         }
 
     except Exception as e:
-        # 核心修复：捕获所有异常并返回 JSON，防止前端解析 HTML 报错
         import traceback
-        traceback.print_exc() # 在后台打印详细日志方便你排查
+        traceback.print_exc()
         return JSONResponse(
             status_code=500, 
             content={"status": "error", "detail": f"系统内部错误: {str(e)}"}
