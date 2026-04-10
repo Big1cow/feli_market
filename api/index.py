@@ -402,41 +402,20 @@ def admin_orders(sailor_id: str = None, admin: str = Depends(get_current_admin))
 @app.get("/api/admin/orders/export")
 def export_orders(sailor_id: str = None, admin: str = Depends(get_current_admin)):
     try:
-        # 获取订单数据
         orders = admin_orders(sailor_id, admin)
         if not orders:
-            # 如果没有订单，创建一个空的 DataFrame，至少包含提示信息
-            df = pd.DataFrame([{"提示": "没有符合条件的订单"}])
+            df = pd.DataFrame()
         else:
-            # 处理复杂字段：将 items_with_ids 和 items 转换为字符串，便于 Excel 显示
-            processed_orders = []
-            for order in orders:
-                order_copy = order.copy()
-                # 将 items_with_ids JSONB 字段转为格式化的字符串
-                if order_copy.get("items_with_ids"):
-                    try:
-                        items_str = json.dumps(order_copy["items_with_ids"], ensure_ascii=False, indent=2)
-                    except:
-                        items_str = str(order_copy["items_with_ids"])
-                    order_copy["items_with_ids"] = items_str
-                # items 字段同样处理
-                if order_copy.get("items"):
-                    order_copy["items"] = str(order_copy["items"])
-                processed_orders.append(order_copy)
-            df = pd.DataFrame(processed_orders)
-
-        output = io.BytesIO()
-        with pd.ExcelWriter(output, engine='openpyxl') as writer:
-            df.to_excel(writer, index=False, sheet_name="Orders")
+            df = pd.DataFrame(orders)
+        output = io.StringIO()
+        df.to_csv(output, index=False, encoding='utf-8-sig')
         output.seek(0)
         return Response(
-            content=output.read(),
-            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            headers={"Content-Disposition": "attachment; filename=orders.xlsx"}
+            content=output.getvalue(),
+            media_type="text/csv",
+            headers={"Content-Disposition": "attachment; filename=orders.csv"}
         )
     except Exception as e:
-        import traceback
-        traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"导出失败: {str(e)}")
 
 @app.put("/api/admin/sailors/{sailor_id}")
