@@ -645,8 +645,8 @@ HTML_CONTENT = r"""
         <span class="text-green-600 font-bold text-xl">¥ <span id="cart-total-sidebar-rmb">0.00</span></span>
     </div>
     <div class="flex gap-2">
-        <button onclick="clearCart()" id="clear-cart-btn" class="flex-1 bg-red-500 text-white py-2 rounded-lg font-bold">清空</button>
-        <button onclick="checkoutFromCart()" id="checkout-btn" class="flex-1 bg-orange-500 text-white py-2 rounded-lg font-bold">去结算</button>
+        <button onclick="clearCart()" id="clear-cart-btn" class="flex-1 bg-white border border-red-300 text-red-600 py-3 rounded-xl font-medium hover:bg-red-50 transition">清空</button>
+<button onclick="checkoutFromCart()" id="checkout-btn" class="flex-1 bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-xl font-bold shadow-md hover:shadow-lg transition">去结算</button>
     </div>
 </div>
     </div>
