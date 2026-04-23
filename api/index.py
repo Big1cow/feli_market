@@ -220,24 +220,27 @@ def api_checkout(req: PurchaseRequest):
             price = float(product["price"])
             name = product.get("name_zh") or product.get("name_en") or "未知商品"
 
-            for _ in range(qty):
-                items_for_order.append(name)
-                items_detailed_to_save.append({
-                    "id": p_id,
-                    "name": name,
-                    "price": price
-                })
-            total_price_calculated += price * qty
+            # ✅ 新方式：按数量存储一次
+    items_detailed_to_save.append({
+        "id": p_id,
+        "name": name,
+        "price": price,
+        "quantity": qty
+    })
+    # 仍保留 items_for_order 用于兼容（但也可以不用）
+    for _ in range(qty):
+        items_for_order.append(name)
 
-            # 更新销量（安全写法，避免一次性长链调用出错）
-            try:
-                # 先获取当前销量
-                sales_res = supabase_client.table("products").select("sales_count").eq("id", p_id).execute()
-                if sales_res.data:
-                    current_sales = sales_res.data[0].get("sales_count", 0) or 0
-                    supabase_client.table("products").update({"sales_count": current_sales + qty}).eq("id", p_id).execute()
-            except Exception:
-                pass   # 销量更新失败不影响主流程
+    total_price_calculated += price * qty
+
+    # 更新销量（增加 qty）
+    try:
+        sales_res = supabase_client.table("products").select("sales_count").eq("id", p_id).execute()
+        if sales_res.data:
+            current_sales = sales_res.data[0].get("sales_count", 0) or 0
+            supabase_client.table("products").update({"sales_count": current_sales + qty}).eq("id", p_id).execute()
+    except Exception:
+        pass
 
         # 如果计算结果与前端传的总价差异过大（容忍0.01误差），使用后端计算值
         if abs(total_price_calculated - float(req.total_price)) > 0.01:
@@ -1058,16 +1061,17 @@ HTML_CONTENT = r"""
             }
 
             const itemCounts = {};
-            itemsArray.forEach(item => {
-                const id = item.id;
-                const name = item.name || '未知商品';
-                const price = parseFloat(item.price) || 0;
-                const img = productsImageMap[id] || 'https://via.placeholder.com/40?text=🍕';
-                if (!itemCounts[id]) {
-                    itemCounts[id] = { name, price, count: 0, img };
-                }
-                itemCounts[id].count += 1;
-            });
+itemsArray.forEach(item => {
+    const id = item.id;
+    const name = item.name || '未知商品';
+    const price = parseFloat(item.price) || 0;
+    const qty = item.quantity || 1;            // ✅ 优先使用后端传来的 quantity 字段
+    const img = productsImageMap[id] || 'https://via.placeholder.com/40?text=🍕';
+    if (!itemCounts[id]) {
+        itemCounts[id] = { name, price, count: 0, img };
+    }
+    itemCounts[id].count += qty;               // ✅ 累加数量，而不是 +1
+});
 
             const itemsHtml = Object.entries(itemCounts).map(([id, info]) => {
                 const subtotal = (info.price * info.count).toFixed(2);
